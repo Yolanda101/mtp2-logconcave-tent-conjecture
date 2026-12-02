@@ -1,0 +1,80 @@
+\section{A one-parameter family and the attainment of both new folds}
+\label{sec:bipyramid-family}
+Consider the chain of five sites, in the order $A,B,C,E,D$,
+\[
+ (0,0,0),\ (u,0,0),\ (u,v,0),\ (u,v,uw/s),\ (s,v,w),
+ \qquad 0<u<s,\quad v,w>0 .
+\]
+Translations and positive coordinate scalings preserve concavity, the lattice order, and maximizers after adjusting the density by the constant Jacobian. Dividing the coordinates by $u,v,w$ therefore gives the normalized sites
+\[
+ A=(0,0,0),\quad B=(1,0,0),\quad C=(1,1,0),\quad
+ D=(r,1,1),\quad E=(1,1,b).
+\]
+Here $r=s/u>1$ and $b=1/r$. The ratio $r$ varies independently of the three coordinate scalings. The conclusions here hold on this family of configurations for all positive sample weights.
+
+\paragraph{Finite interpolation for every ratio.}
+The convex hull $P$ is the union of the tetrahedra $ABCD$ and $ACDE$. Indeed the segment $BE$ meets the relative interior of $ACD$ by the positive affine dependence
+\[
+ (1-b)B+E=(1-b)(A+C)+bD.
+\]
+The six boundary facets give $0\le z\le y\le1$, $y\le x$, $rz\le x$, and $x\le 1+(r-1)z$. In particular $P$ is min--max closed. Define the functions
+\[
+ G=-(x-ry)_+,\qquad
+ F_0=\min\{z/b,(y-z)/(1-b)\},\qquad
+ F_1=z/b-\frac{(x-1)_+}{(r-1)b}.
+\]
+They are concave and supermodular on $P$. In particular
+$F_0=z/b-(z-by)_+/[b(1-b)]$; a negative hinge in two variables with oppositely signed coefficients is supermodular by the increasing-differences inequality. The fold of $F_1$ involves just one coordinate.
+
+Write $h_v$ for the observed heights of a feasible log-profile and put
+\[
+ T=h_E+(1-b)h_B-(1-b)(h_A+h_C)-b h_D .
+\]
+If $T=0$, the heights are affine data. Their affine interpolant lies below the profile throughout $P$. When $T>0$, subtract the affine interpolant through $A,B,C,D$ and divide by $T$. This preserves both shape constraints and reduces the heights to one at $E$, zero at the other four sites. Put
+\[
+ J=bD,\quad N=(1-b)C+bD,\quad R=(1-b)B+bD .
+\]
+The heights at $J,N,R$ are nonnegative by concavity. Since $R\wedge E=J$ and $R\vee E=N$, the four-point inequality yields $h(J)+h(N)\ge1$. Choose $0\le\alpha\le1$ with $\alpha\le h(J)$ and $1-\alpha\le h(N)$. Then $(1-\alpha)F_0+\alpha F_1$ agrees with the normalized data and has heights $\alpha,1-\alpha$ at $J,N$. The planes $x=1$ and $y=rz$ meet the relative interiors of the original edges only at $J\in AD$ and $N\in CD$, respectively. This follows from the endpoint signs on the edges of the bipyramid, whose edges are all pairs except $BE$. The intersection of the two planes inside $P$ is exactly $BE$, so their common refinement contributes no further vertices. On each resulting cell the candidate is affine and lies below the original profile at the vertices, hence throughout the cell.
+
+When $T<0$, subtract the affine interpolant through $A,C,D,E$ and divide by $-T/(1-b)$. This gives height $-1$ at $B$ and zero at the other sites. For $K=(1,b,0)$ one has $C\wedge J=K$ and $C\vee J=E$, so supermodularity gives $h(K)\ge h(J)\ge0$. The plane $x=ry$ cuts only the relative interior of the edge $BC$, at $K$. Thus $G$, which agrees with the data and vanishes at $K$, lies below the profile on each side. Restoring the affine interpolant and scale proves the two-chamber interpolation result.
+
+It follows that the full MLE can be obtained by optimizing over the finite convex cone of profiles
+\[
+   a(x,y,z)+\beta_0 F_0+\beta_1 F_1+\gamma G,
+   \qquad \beta_0,\beta_1,\gamma\ge0 ,
+\]
+where $a$ is affine. In fact each feasible profile has a pointwise smaller representative with the same sample heights in one of the two chambers $\gamma=0$ or $\beta_0=\beta_1=0$. The normalization integral can only decrease under this replacement. Densities are taken to vanish off $P$; restriction to this convex sublattice followed by normalization does not lower the likelihood.
+
+\paragraph{When both folds are indispensable.}
+For each $r>1$ and prescribed $c_0,c_1>0$, there exist strictly positive weights on the five original sites for which the exact fit has log-profile
+\[
+ \theta\cdot (x,y,z)+c_0 F_0+c_1 F_1-\log Z .
+\]
+In particular its folds include open pieces of both $x=1$ and $y=rz$. Each of those planes cuts the interior of $P$ off their line of intersection, so both gradient jumps are nonzero. Moreover the weights producing two folds contain a relatively open subset of the weight simplex and include rational weights.
+
+To prove this, write $q_\theta$ for the normalized density in the display, and $V=F_1-F_0$. This function is strictly positive on the relative interior of the edge $AD$ and strictly negative on that of $CD$. On $AD$, $F_0=0$ and $F_1$ is a triangular tent along the edge with peak one at $J$; on $CD$ the roles reverse, with peak one at $N$. An affine tilt towards the relative interior of the normal cone of either exposed edge makes $\int V q_\theta$ have the corresponding strict sign. Here is a direct justification of the limiting sign. Orthogonally project parallel to the edge, so the edge becomes one point $p$ of the projected polygon. Along a ray in its exposing normal direction the projected laws concentrate at $p$, since the affine tilt has a unique maximizer there, while each relative neighborhood of $p$ has positive starting mass. For a given projected point the fiber is a segment parallel to the edge, whose two endpoints are finite maxima or minima of affine bounds from the facets transverse to it. These endpoints converge to the endpoints of the exposed edge as the projection tends to $p$. Conditional expectations on the fibers tend to the expectation on the edge with strictly positive density proportional to $\exp(c_0F_0+c_1F_1)$ with respect to arclength. This proves the sign assertion. Continuity along a segment between the two finite tilts supplies a finite $\theta$ with $\int Vq_\theta=0$.
+
+Triangulate the two-plane arrangement compatibly using its vertices and let the nodal weights be $p_v=\int_P \lambda_v q_\theta$, where $\lambda_v$ is the nodal barycentric coordinate. Every weight is positive. The function $V$ is affine on each simplex, equals $+1$ at $J$, $-1$ at $N$, and zero at the original sites. Hence $p_J=p_N=:\eta$. Replace those two masses by $\eta$ at $E$, $(1-b)\eta$ at $B$, and $b\eta$ at $D$. For any competing log-profile $g$, the inequality
+\[
+ g(J)+g(N)\ge g(E)+g(R)\ge g(E)+(1-b)g(B)+b g(D)
+\]
+shows that this replacement cannot increase its empirical score. The candidate log-profile realizes equality: both $F_i$ vanish identically on $BD$ and satisfy $F_i(J)+F_i(N)=F_i(E)=1$. Before replacement the barycentric score is at most $\int q_\theta g$ by concavity, with equality for $g=\log q_\theta$. For a normalized competitor Jensen's inequality gives $\int q_\theta g\le \int q_\theta\log q_\theta$. Thus the candidate is the unique fitted density up to null sets after replacement. All five final site weights remain positive.
+
+Finally let the parameters of $q$ be $(\theta,c_0,c_1)$. The derivative of its mean map for the five features $(x,y,z,F_0,F_1)$ is their covariance matrix, which is positive definite. Indeed an affine dependence holding throughout $P$ must first have zero coefficients on $F_0,F_1$ by their distinct interior folds; the remaining affine function is constant only with zero linear coefficients. The inverse function theorem therefore permits small changes of the moment targets $(m,t,t)$, with $m\in\mathbb R^3$, preserving $c_0,c_1>0$. Equality of the last two moments still gives equal nodal masses at $J,N$, so the preceding replacement applies. After it, the mean is $m$ and the mass at $E$ is $t$, since $F_0,F_1$ are one at $E$ and zero at the other original sites and both reach equality in the replacement. The total mass, $m$, and $t$ determine all five original weights uniquely because $A,B,C,D$ are affinely independent. This proves relative openness, and density of rational weights in the simplex gives repeated, equally weighted observations realizing both folds.
+
+\paragraph{Twelve observations forcing four affine regions.}
+Take $r=2$, $b=1/2$ and multiplicities $(1,4,1,1,5)$ in the order $A,B,C,D,E$. Their mean $(1,7/12,7/24)$ agrees with that of the uniform law $U$ on $P$. To see this, the two tetrahedra $ABCD,ACDE$ have volume ratio $2:1$, and each uniform tetrahedron has mean equal to its four-vertex average. The unique best log-affine fit is therefore uniform. The affine involution
+\[
+ S(x,y,z)=(1-y+2z,\,1-x+2z,\,z)
+\]
+preserves $P$ and volume, exchanges $A,C$, and fixes $B,D,E$. Direct substitution shows $F_0\circ S=F_1$. The empirical law and $U$ are both $S$-invariant.
+
+Since $E_Ux=1$, $E_U(x-1)_+=E_U(1-x)_+$. In each of the original tetrahedra the halfspace $x\le1$ cuts out the tetrahedron obtained by replacing $D$ with the midpoint $J$ of $AD$. Its volume is half the original volume, and the affine integrand $1-x$ has vertex values $(1,0,0,0)$ there. Thus $E_U(x-1)_+=1/8$ and
+\[
+ E_U F_0=E_U F_1=2E_Uz-2E_U(x-1)_+=1/3.
+\]
+The empirical expectation of each $F_i$ is $5/12$. Both directions have strictly positive score $1/12$ at the best affine fit.
+
+For $H=(x-2y)_+$ the positive region is $ABDK$ with $K=(1,1/2,0)$. Its volume is half that of $ABCD$, hence one third of $\operatorname{vol}(P)$. Only $B$ has nonzero value there, giving $E_U H=1/12$. The score for $G=-H$ is $1/12-4/12=-1/4$. By concavity of normalized log likelihood in the affine and hinge coefficients, the negative chamber attains its maximum at the uniform law. The full fit consequently belongs to the positive chamber and improves strictly on the affine optimum.
+
+This chamber, the data score, and its normalization integral are invariant under $S$. Strict concavity of log likelihood modulo constants on this finite exponential family implies the fitted profile has equal coefficients on $F_0,F_1$: the same optimizer is obtained by composing with $S$, and the distinct interior wall jumps identify the two coefficients. Both must be positive by strict improvement. The two planes intersect transversely on the interior of segment $BE$, which passes through the interior of $P$. Their four adjacent cells therefore have positive volume, and distinct gradients distinguish all four affine pieces of the fitted log-density. The argument determines the precise subdivision without evaluating any exponential integral numerically.

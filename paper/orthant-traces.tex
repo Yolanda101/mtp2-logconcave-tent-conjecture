@@ -1,0 +1,77 @@
+\section{Two orthant restrictions determine the limiting profile}
+\label{sec:orthants}
+The homogeneous problem in Section~\ref{sec:spike-limit} admits a reduction
+to functions on the positive orthant. Write $y^+=y\vee0$ and
+$y^-=(-y)\vee0$. If $F=-g$ for $g\in\mathcal G$, then $F$ is sublinear
+and submodular. The lattice inequality at $y,0$ and subadditivity in the
+decomposition $y=y^+-y^-$ give the two inequalities in
+\[
+             F(y)\ \ge\ F(y^+)+F(-y^-)\ \ge\ F(y).
+\]
+Thus the restrictions $A(u)=F(u)$ and $B(u)=F(-u)$, $u\ge0$, determine
+the entire profile. The next statement describes exactly which pairs of
+such restrictions extend.
+
+\paragraph{A finite set of gluing inequalities.}
+Suppose $A,B$ are Lipschitz, convex, submodular and positively
+one-homogeneous on the closed positive orthant. For
+$S\subseteq[d]\setminus\{j\}$ and $H=A,B$ let
+\[
+ m_j^H(S)=\lim_{t\downarrow0}
+ \frac{H(\mathbf1_S+t e_j)-H(\mathbf1_S)}{t}.
+\]
+The limit exists and is finite by convexity and Lipschitz continuity.
+Then $F(y)=A(y^+)+B(y^-)$ is convex and submodular on $\mathbb R^d$ if and
+only if for each $j$ and each partition $S\sqcup T=[d]\setminus\{j\}$,
+\[
+                     m_j^A(S)+m_j^B(T)\ge0.                 \tag{S5}
+\]
+If $A,B$ are also strictly positive off zero, then $-F\in\mathcal G$.
+Conversely, every member of $\mathcal G$ has this description, since a
+finite sublinear function on $\mathbb R^d$ is Lipschitz.
+
+\emph{Proof.} The positive-part map preserves meet and join, while the
+negative-part map interchanges them. The stated sum is therefore
+submodular, and is convex separately on each closed orthant. For a
+nonnegative $u$ whose positive coordinates are precisely $S$, the right
+derivative in coordinate $j\notin S$ equals $m_j^H(S)$. Indeed,
+submodularity says that $H(u+t e_j)-H(u)$ decreases as $u$ increases
+with $u_j=0$. Bound $u$ between positive multiples of $\mathbf1_S$.
+The right derivatives of the bounding increments agree by homogeneity.
+The same squeeze proves convergence of the difference quotients to
+$m_j^H(S)$ for moving $u$ in a small neighborhood inside that face:
+two fixed multiples bound the whole neighborhood. For $S=\varnothing$
+the assertion follows directly from homogeneity.
+
+Consider a line crossing $y_j=0$ from negative to positive with velocity
+$c>0$ in that coordinate and no other simultaneous zero, and let $S,T$
+be the positive and negative indices among the other coordinates. The
+restriction obtained by setting $y_j=0$ along the line is convex near
+the crossing, since all its remaining signs are fixed. Restoring coordinate
+$j$ adds $c m_j^A(S)$ to its right derivative and subtracts $c m_j^B(T)$
+from its left derivative, by the moving-base calculation above. Hence (S5)
+ensures that the left derivative does not exceed the right derivative.
+On a line crossing one coordinate hyperplane at a time this proves convexity
+by joining its finitely many convex intervals. Continuity gives the result
+on all lines by approximation. Conversely, testing along the coordinate
+line through $\mathbf1_S-\mathbf1_T$ gives (S5) directly.
+\hfill$\square$
+
+\paragraph{Normalization by coordinate sections.}
+For $S\subseteq[d]$ set $K_H(S)=\{u\in\mathbb R_+^S:H(u)\le1\}$,
+where the omitted coordinates are zero. Assume strict positivity off zero,
+and put $V_H(S)=|S|!\operatorname{vol}_{|S|}K_H(S)$,
+with $V_H(\varnothing)=1$. Then
+\[
+ \int_{\mathbb R^d} e^{-F(y)}\,dy=
+       \sum_{S\subseteq[d]} V_A(S)V_B([d]\setminus S).         \tag{S6}
+\]
+On each open orthant the exponential factors into terms with disjoint
+coordinate sets. Integrating $e^{-H}$ in a coordinate face by level sets
+gives $|S|!\operatorname{vol}_{|S|}K_H(S)$, since the level sets scale
+linearly. This proves (S6). In particular the limiting objective is
+determined by the two orthant restrictions, their coordinate-section
+volumes, and their evaluations at the positive and negative parts of the
+sample vertices. Conditions (S5) control how the restrictions meet. Their
+curvature inside either orthant is still unrestricted by these gluing
+conditions.

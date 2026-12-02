@@ -1,0 +1,165 @@
+\section{Factorization under a supermodular order}
+\label{sec:factorization}
+
+Let $\mu$ be a finitely supported empirical probability measure, with
+arbitrary positive weights at its distinct atoms. Partition the coordinate
+indices into nonempty blocks $B_1,\ldots,B_m$. Write $\mu_B$ for a
+block marginal, $\rho=\bigotimes_B\mu_B$, and
+$G=\prod_i\operatorname{supp}(\mu_i)$ for the finite coordinate grid.
+For probability measures on $G$ we use $\mu\leq_{\rm sm}\rho$ to mean
+$\int H\,d\mu\leq\int H\,d\rho$ for every real-valued function $H$ on $G$
+such that
+\[
+ H(x)+H(y)\leq H(x\wedge y)+H(x\vee y)\qquad(x,y\in G).
+\]
+Here meet and join are coordinatewise. Write $P_B$ for the smallest
+convex, min--max closed set containing $\operatorname{supp}(\mu_B)$.
+For finite data this is a compact polytope by the two-coordinate
+projections theorem of Robeva, Sturmfels, Tran and Uhler (2021,
+Theorem~2.2).
+
+\paragraph{Block factorization theorem.}
+Suppose $\mu\leq_{\rm sm}\rho$. Assume each $P_B$ is full dimensional
+in its block and that the block log-concave MTP$_2$ maximum likelihood
+density $f_B$ exists. For a singleton block this is the ordinary
+univariate log-concave maximum likelihood density. The density
+\[
+              f_0(x)=\prod_B f_B(x_B)
+\]
+is the full log-concave MTP$_2$ maximum likelihood density and is unique
+almost everywhere. Its positive domain in the closed fitted version is
+$P=\prod_B P_B$. If every block fit has a finite piecewise-affine
+log-density on its domain, the same is true of $f_0$. In particular,
+the last conclusion applies to arbitrary dimension when every block
+has at most two coordinates.
+
+\paragraph{Proof.}
+First suppose there are at least two blocks. Put
+$a_i=\min G_i$ and $b_i=\max G_i$, with $G_i=\operatorname{supp}(\mu_i)$.
+For $i,j$ in different blocks, the product of the two increasing
+indicators $\mathbf 1_{\{x_i=b_i\}}$ and $\mathbf 1_{\{x_j>a_j\}}$ is
+supermodular. Independence of these coordinates under $\rho$ implies
+\[
+ \mu\{x_i=b_i,\ x_j=a_j\}
+ \ \geq\ \mu_i\{b_i\}\,\mu_j\{a_j\}>0 .
+\]
+Let $C$ be the convex min--max hull of $\operatorname{supp}(\mu)$ and
+fix a block $B$. For every outside coordinate $j$, take the
+coordinatewise join of one such observed atom for each $i\in B$.
+The resulting point equals $b_i$ for all $i\in B$ and equals $a_j$ at
+$j$. Taking the meet over outside coordinates gives
+$(b_B,a_{-B})\in C$. Meeting this point with an observed lift of any
+$s\in\operatorname{supp}(\mu_B)$ gives $(s,a_{-B})\in C$.
+The section at $a_{-B}$ is convex and min--max closed, so it contains
+$(z_B,a_{-B})$ for every $z_B\in P_B$. Joining these points across all
+blocks gives $P\subseteq C$. The reverse inclusion follows because
+$P$ is convex, min--max closed and contains all atoms. For one block
+$C=P$ holds by definition.
+
+Every competitor with finite empirical score has log-density $h$ finite
+at the atoms. Its positive domain is convex and min--max closed, hence
+contains $P$. Restricting the density to $P$ and renormalizing
+preserves both shape constraints and can only increase its score.
+The same restriction argument applies to each block. On the relevant
+polytope each closed log-density is bounded above by upper
+semicontinuity and bounded below by its smallest vertex value, by
+concavity.
+
+To use the order assumption on $h$, put $A=G\cap P$. This is a
+sublattice containing the supports of $\mu$ and $\rho$. If
+$\delta>0$ is the minimum $\ell_1$ distance between distinct grid
+points, take $M>(\max_A h-\min_A h)/\delta$. The finite function
+\[
+      H(x)=\max_{y\in A}\bigl\{h(y)-M\|x-y\|_1\bigr\},
+      \qquad x\in G,
+\]
+agrees with $h$ on $A$. The kernel $-|s-t|$ is supermodular in
+$(s,t)$ by the ordered-pair inequality for absolute distance.
+The maximand is therefore jointly supermodular in $(x,y)$.
+Applying its defining inequality at maximizing pairs
+$(x,y_x),(x',y_{x'})$ and using $y_x\wedge y_{x'},y_x\vee y_{x'}\in A$
+shows that $H$ is supermodular. Thus $\int h\,d\mu\leq\int h\,d\rho$.
+
+Write $\nu_B$ for the law with density $f_B$. Every bounded concave
+supermodular slice $g=h(\cdot,x_{-B})$ on $P_B$ satisfies
+\[
+               \int g\,d\mu_B\ \leq\ \int g\,d\nu_B .
+\]
+Indeed, perturb $f_B$ on $P_B$ by multiplying by $\exp(tg)$ and
+renormalizing. The perturbed density is feasible for $t\geq0$.
+The right derivative of the block score at zero has the displayed
+sign. Boundedness justifies differentiation under the integral.
+Applying this argument to one block at a time while integrating over
+the other independent blocks gives
+$\int h\,d\rho\leq\int h\,d\nu$, where
+$\nu=\bigotimes_B\nu_B$. Also
+$\int\log f_B\,d\mu_B=\int\log f_B\,d\nu_B$, since the normalized
+density proportional to $f_B^{1+t}$ is feasible for both signs of
+sufficiently small $t$. Consequently, for a normalized competitor
+with support $P$, the likelihood difference satisfies
+\[
+ \int (h-\log f_0)\,d\mu
+ \ \leq\ \int (h-\log f_0)\,d\nu
+ \ \leq\ \log\int_P e^h\,dx=0,
+\]
+where the last inequality is Jensen's inequality under $\nu$.
+Equality forces $e^h/f_0$ to be constant $\nu$-almost everywhere,
+then equal to one by normalization. The product of the finite
+partitions into affine regions of the block log-densities gives the
+claimed partition of $P$. For a two-dimensional block, augment the empirical sites by their finite coordinatewise meet--join closure, assigning weight zero to new sites. Its convex hull equals the convex min--max hull in the plane by the two-coordinate projections theorem. The true fitted heights on the augmented set are tight and discretely supermodular. The resulting tent is feasible by Robeva, Sturmfels, Tran and Uhler (2021, Theorems~3.3--3.4); replacing the fit by this tent and normalizing gives the finite representation.
+\hfill$\square$
+
+\paragraph{An exact fit on a non-tidy configuration.}
+Consider the twelve points
+$X=\{0,1\}^2\times\{0,1,2\}$. This specific configuration is
+non-tidy by Robeva, Sturmfels, Tran and Uhler (2021, Example~5.4).
+At levels $z=0,1,2$, respectively, give the four points in
+lexicographic $(x_1,x_2)$ order the multiplicities
+\[
+ (1,5,5,1),\qquad(6,30,30,6),\qquad(1,5,5,1).
+\]
+The resulting $96$ observations have empirical distribution
+$\mu=P_{12}\otimes\mu_3$, where
+$P_{12}=(1,5,5,1)/12$ and $\mu_3=(1,6,1)/8$.
+The first two marginals are fair Bernoulli. Given $z$, their joint
+distribution is obtained from independence by moving mass $1/6$
+from each aligned corner to the corresponding off-diagonal corner.
+Every supermodular expectation weakly decreases under this change,
+as follows directly from the four-corner inequality. Integrating over
+$z$ proves the order assumption for three singleton blocks.
+
+The first two block fits are uniform on $[0,1]$. In fact, for fixed
+endpoint heights any concave log-density is bounded below by its chord.
+Replacing it by the chord and normalizing cannot decrease its score.
+With equal endpoint weights the maximizing chord is constant, by
+symmetry and uniqueness. In the third block, reflection about $1$
+and uniqueness give equal endpoint heights. Replacing a concave
+log-density by the chords between its three data heights and
+normalizing likewise cannot decrease the score. The fitted
+log-density therefore has the form $c-\lambda|z-1|$ with
+$\lambda\geq0$. The third marginal has mean absolute deviation from
+$1$ equal to $1/4$. Matching this to the fitted moment yields
+\[
+       \frac{1}{\lambda}-\frac{1}{e^\lambda-1}=\frac14 .
+\]
+The left side is the mean of a density proportional to $e^{-\lambda r}$
+on $0\leq r\leq1$. Its derivative is minus the strictly positive
+variance of $r$, its limit at $0$ is $1/2$, and its limit at infinity
+is $0$. The unique root lies in $(3,4)$, since $e^3>13$ and the
+left side at $4$ is strictly less than $1/4$.
+The full fitted density is thus
+\[
+ f_0(x_1,x_2,z)=\frac{\lambda e^{-\lambda|z-1|}}
+                         {2(1-e^{-\lambda})}
+ \quad\text{on }[0,1]^2\times[0,2],
+\]
+and vanishes outside. Its log-density has two distinct affine regions.
+
+The unconstrained log-concave MLE for these same observations differs
+from $f_0$. To see this, tilt $f_0$ by
+$\exp(tq)$ with $q=-|x_1+x_2-1|$, and normalize. This is log-concave
+for $t\geq0$. Under $\mu$, $\int q\,d\mu=-1/6$.
+Under $f_0$ the first two coordinates are independent uniform random
+variables on $[0,1]$, so $\int q\,d\nu=-1/3$, by integrating over
+the two halves of the unit square. The ordinary log-likelihood has
+strictly positive right derivative $1/6$ per observation at $t=0$.

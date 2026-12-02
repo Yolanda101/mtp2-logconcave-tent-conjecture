@@ -1,0 +1,22 @@
+\subsection*{A numerical enclosure of the four parameters}
+For the sample in (P2) let $F(u)=(x,y,z,(x-2y)_+)$, $m=(14/3,8/3,2/3,1/10)$ and $S=F-m$. Write
+$H(t)=\int_P e^{t\cdot S(u)}\,du$. In the natural parameters $t=(\theta_1,\theta_2,\theta_3,-\kappa)$, we certify $\|t-t_0\|_2<10^{-7}$ about the following center:
+\[
+\begin{aligned}
+ (t_{0,1},t_{0,2})&=(-1.340053462398355,\ 1.994539245174997),\\
+ (t_{0,3},t_{0,4})&=(0.546459152243521,\ -0.208578549326120).
+\end{aligned}
+\]
+The centered normalizing integral at the exact solution lies between
+$5.59047367559$ and $5.59047367560$. The corresponding normalized density is $\exp(t\cdot S)/H(t)$ on $P$. The integral for uncentered features uses a different normalizer.
+
+To certify these bounds, divide $P$ into $ABDK$, $AKCD$, $ACDE$, of volumes $6,2,2$. On each tetrahedron $S$ is affine. For vertex exponents $s_1,\dots,s_4$ and nodal barycentric functions $\lambda_j$, the degree-60 Taylor approximation to the integral of $\lambda_j e^{t_0\cdot S}$ is
+\[
+ 6\operatorname{vol}(T)\sum_{k=0}^{60}
+ \frac{h_k(s_1,\ldots,s_4,s_j)}{(k+4)!},
+ \quad
+ \sum_{k\ge0}h_k(s)u^k=\prod_i(1-s_i u)^{-1}.
+\]
+This follows by integrating monomials in barycentric coordinates, as in the certificate in Section~\ref{sec:five-points}. The scalar exponential approximation has pointwise error at most $10^4 9^{61}/61!$, since $|t_0\cdot S|<9$. Multiplying by any affine centered feature of absolute value below $10$ and integrating over total volume $10$ propagates this remainder to each gradient component.
+
+Put $R=10^{-7}$. Exact arithmetic in \texttt{verification/bipyramid\_fit.py} gives $\|\nabla H(t_0)\|_2<R/40000$ and $G=\int_P SS^\top\,du\succ I/4$. The latter uses rational Schur complements; on a tetrahedron the diagonal and off-diagonal second barycentric moments are respectively $\operatorname{vol}(T)/10$ and $\operatorname{vol}(T)/20$. On the parameter ball of radius $R$ about $t_0$, all vertex exponents remain between $-9$ and $9$, hence $\nabla^2H\succeq e^{-9}G\succ I/40000$. The derivative along every outward radius at the boundary is positive. The minimizer lies in the interior of the ball and satisfies the moment equations. Convexity bounds $H(t)$ from below by $H(t_0)-R\|\nabla H(t_0)\|_2$ and from above by $H(t_0)$, giving the indicated interval.

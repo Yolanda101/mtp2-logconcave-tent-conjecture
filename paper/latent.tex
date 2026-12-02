@@ -1,0 +1,120 @@
+\section{Eliminating smooth pair potentials and auxiliary coordinates}
+\label{sec:latent}
+
+A representation by pair potentials can connect overlapping pairs of
+coordinates. It can also introduce auxiliary real variables and maximize
+over them. Finite observations allow every such representation, under the
+attainment assumptions below, to be replaced by a finite polyhedral
+profile. The inequalities go in the direction that improves likelihood.
+
+\paragraph{Finite replacement theorem.}
+Write $X=\{x_1,\ldots,x_n\}\subset\mathbb R^d$ and
+$P=\operatorname{MMconv}(X)$ for its convex min--max hull.
+Assume $P$ has nonempty interior. Let $k\ge0$ be finite, and suppose
+a finite log-profile $h$ on $P$ has the representation
+\[
+ h(x)=\sup\{G(s):(x,z)=s\in D,\ z\in\mathbb R^k\},\qquad
+ G(s)=a(s)+\sum_{e\in E}g_e(\pi_e s).
+\]
+Here $D\subset\mathbb R^{d+k}$ is a convex, closed, min--max closed
+set, $a$ is affine, $E$ is finite, and each coordinate projection
+$\pi_e$ selects one or two coordinates. Each $g_e$ is finite, concave,
+supermodular and upper semicontinuous on its projected domain
+$\pi_e D$. The sum may involve observed--observed, observed--auxiliary
+and auxiliary--auxiliary pairs. Suppose that a maximizer $z_i$ exists
+for each $x_i$. Assume $h$ is an admissible upper semicontinuous log-profile
+on $P$ with $0<\int_P e^h<\infty$, extended by $-\infty$ outside $P$.
+
+There is a finite concave piecewise-affine supermodular function
+$\widetilde h$ on $P$ such that
+\[
+      \widetilde h(x_i)=h(x_i)\ \ (1\le i\le n),\qquad
+      \widetilde h(x)\le h(x)\ \ (x\in P).
+\]
+It follows that a global log-concave MTP$_2$ maximum likelihood
+estimate admitting this representation has a finite-tent version.
+The theorem with $k=0$ applies to sums of pairwise terms on the
+observed coordinates, with no requirement that the pairs be disjoint.
+The general theorem assumes the representation; it does not establish
+one for an arbitrary optimizer.
+
+\paragraph{Proof.}
+Let $Y=\{(x_i,z_i):1\le i\le n\}$ and
+$C=\operatorname{MMconv}(Y)\subseteq D$. For a finite set in any
+dimension its convex min--max hull is a compact polytope, by the
+two-coordinate projections theorem of \cite[Theorem~2.2]{rstu}
+(arXiv:1806.10120v3), or the interval description in dimension one.
+For any coordinate projection $\pi$,
+\[
+                 \pi C=\operatorname{MMconv}(\pi Y).
+\]
+Indeed, $\pi C$ is compact, convex and min--max closed and contains
+$\pi Y$. Conversely, the inverse image of
+$\operatorname{MMconv}(\pi Y)$ is a convex min--max closed set
+containing $Y$. In particular the projection of $C$ onto the
+observed coordinates is exactly $P$.
+
+For each $e$, let $S_e$ be the finite meet--join closure of $\pi_eY$.
+Every coordinate of a point of $S_e$ is one of the observed lifted
+values on that coordinate, so $|S_e|\le n^{|e|}$. Its convex hull
+equals $\pi_e C$. In two dimensions this follows from the planar
+convex min--max hull formula
+$\operatorname{MMconv}(V)=\operatorname{conv}(V\cup
+\{\bigwedge V,\bigvee V\})$; in one dimension it follows from the
+extreme endpoints. On that hull take $T_e$ to be the ordinary
+concave tent at the heights $g_e(u)$, $u\in S_e$. Concavity of $g_e$
+gives $T_e\le g_e$ everywhere and equality on $S_e$. Those heights
+are therefore tight, and they obey all discrete supermodularity
+inequalities. Planar tidiness, \cite[Theorem~3.4]{rstu}, makes the
+entire planar tent supermodular. In one dimension this follows from
+the total order. Each $T_e$ is a finite closed concave polyhedral
+function on its hull.
+
+On $C$ put $T(s)=a(s)+\sum_e T_e(\pi_e s)$ and define
+\[
+               \widetilde h(x)=\max\{T(x,z):(x,z)\in C\}.
+\]
+The fibers are compact and nonempty for every $x\in P$.
+The hypograph of $T$ on $C$ is a polyhedron. Its linear projection
+onto the observed coordinates and the height coordinate is again a
+polyhedron and is exactly the hypograph of $\widetilde h$.
+This proves finite piecewise affinity and concavity, including when
+the lifted hull has lower dimension. For $x,x'\in P$, choose maximizing
+lifts $s,s'$. Both $s\wedge s'$ and $s\vee s'$ lie in $C$, so
+\[
+ \widetilde h(x)+\widetilde h(x')
+ \le T(s\wedge s')+T(s\vee s')
+ \le\widetilde h(x\wedge x')+\widetilde h(x\vee x').
+\]
+Every term of $T$ is at most its counterpart in $G$ on $C$ and
+agrees with it on $Y$. This gives the asserted pointwise inequality
+and equality at the observations. Extension by density zero off $P$
+preserves the shape constraints. At a maximizer, the two integrals
+$\int_P e^{\widetilde h}$ and $\int_P e^h$ must agree, since a
+strict decrease would strictly improve normalized likelihood.
+Thus the densities agree almost everywhere.\hfill$\square$
+
+\paragraph{A smooth interaction among three observed variables.}
+On $[-2,2]^3$ consider the log-profile
+\[
+        h(x)=-\min_{z\in\mathbb R}\sum_{i=1}^3(x_i-z)^4 .
+\]
+The three summands $-(x_i-z)^4$ are jointly concave and supermodular
+in their two arguments; their mixed derivative is $12(x_i-z)^2$.
+The minimizer $z$ exists and is unique. Eliminating it introduces a
+genuine three-coordinate interaction. Away from equal triples the
+stationarity equation is $\sum_i(x_i-z)^3=0$. With
+$w_i=(x_i-z)^2$, implicit differentiation yields
+$\partial z/\partial x_j=w_j/\sum_iw_i$ and
+$\partial_{12}h=12w_1w_2/\sum_iw_i$.
+At $(0,0,t)$, $0<t<2$, we have $z=ct$ with
+$c=1/(1+\sqrt[3]{2})$. Thus $\partial_{12}h=C_0t^2$ there,
+where $C_0=12c^4/(2c^2+(1-c)^2)>0$.
+The mixed third derivative is $2C_0t$. Every sum of functions of at
+most two observed coordinates has identically vanishing third
+rectangular differences, so it cannot coincide with $h$ near such
+a point. The latent theorem nevertheless applies. On the box, $h$
+is strictly quartic along $(0,0,t)$; hence this profile cannot itself
+be the log-density of a finite-sample global maximizer with this box
+as its fitted support. Equality almost everywhere with a finite tent
+would imply equality throughout the interior by continuity.

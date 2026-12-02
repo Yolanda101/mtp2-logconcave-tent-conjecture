@@ -1,0 +1,113 @@
+\section{Exact interpolation for forest interactions on a box}
+\label{sec:forest}
+
+Let $B=\prod_{i=1}^d [l_i,u_i]$ with $l_i<u_i$, and let $F$ be a
+forest on $\{1,\ldots,d\}$. A profile $h$ has \emph{zero interaction
+off $F$} if for each nonedge $ij$, with all other coordinates fixed,
+\[
+ h(s',t')-h(s,t')-h(s',t)+h(s,t)=0
+ \qquad (s\le s',\ t\le t').
+\]
+Here $s,t$ are coordinates $i,j$. This condition makes sense at kinks
+as well as at smooth points. Its choice of graph concerns the fitted
+profile. It need not follow from sparseness of the observations.
+
+\paragraph{Theorem.}
+Let $X\subset B$ be finite. There is a finite polyhedral subdivision
+of $B$, determined by $X,B,F$, with the following property. Every
+finite continuous concave supermodular $h$ on $B$ with zero interaction
+off $F$ admits a concave supermodular $T$ affine on that subdivision,
+with $T\le h$ on $B$ and $T=h$ on $X$. The function $T$ also has zero
+interaction off $F$. In particular, if an unrestricted MLE has such a
+log-profile on its box support, its log-profile is affine on this fixed
+subdivision. The result allows overlapping pairs, and does not require
+the input to specify a decomposition into concave potentials.
+
+Continuity here also follows if $h$ is finite, concave and upper
+semicontinuous on the closed box. Indeed $h$ is bounded below by its
+least corner value. Fix $x\in B$ and take $b>0$ smaller than every
+positive distance from $x_i$ to an endpoint of its interval. Each
+$y\in B$ with $0<\|y-x\|_\infty<b$ can be written as
+$(1-t)x+tz$ with $z\in B$ and $t=\|y-x\|_\infty/b$.
+Concavity gives $\liminf_{y\to x}h(y)\ge h(x)$, and upper
+semicontinuity gives the other bound.
+
+\paragraph{Removing a leaf in the smooth case.}
+Suppose first that $h$ is $C^2$ on $B$ with
+$D^2h\preceq-\eta I$ for some $\eta>0$. The following argument is
+the forest case of the singleton-separator splitting of
+\cite[Proposition~6.14 and Theorem~6.15]{kkrs}; we give the curvature
+calculation to track supermodularity through the splitting.
+If $i$ is a leaf with neighbor $j$, write $s=x_i$, $t=x_j$ and
+$y=x_{-i}$, so $t$ is one of the coordinates of $y$.
+All derivatives $\partial_{ik}h$ vanish for $k\ne i,j$.
+Hence $\partial_i h$ depends only on $(s,t)$. Integration from a
+fixed $s_0$ gives $h=a(s,t)+r(y)$ with $a,r$ of class $C^2$:
+one can define $a$ by subtracting $h(s_0,t,\cdot)$ from $h(s,t,\cdot)$
+at fixed values of the remaining coordinates. Set
+\[
+ m(t)=\max_{l_i\le s\le u_i}
+       \left(a_{tt}(s,t)+\frac{a_{st}(s,t)^2}{-a_{ss}(s,t)}\right),
+ \qquad g''(t)=-m(t).
+\]
+Here $a_{ss}\le-\eta$, and $m$ is continuous by compactness.
+The Schur complement of $a_{ss}$ in $D^2(a+g)$ is nonpositive;
+thus $a+g$ is concave. Its only mixed derivative $a_{st}=h_{ij}$
+is nonnegative. For fixed $(s,y)$ the Schur complement of $a_{ss}$
+in $D^2 h$ is
+\[
+ D^2r(y)+\left(a_{tt}+\frac{a_{st}^2}{-a_{ss}}\right)e_j e_j^\top
+ \preceq -\eta I.
+\]
+Indeed, its quadratic form at a vector $v$ is the maximum over $w$
+of the quadratic form of $D^2h$ at $(w,v)$. At each $y$ the entire
+interval of $s$ is available. Taking a maximizing $s$ gives
+$D^2(r-g)\preceq-\eta I$. Every mixed derivative among remaining
+coordinates is unchanged. We may therefore repeat the step on the
+smaller forest. An isolated coordinate splits off as a concave
+univariate summand by the same fixed-coordinate difference. This gives
+$h$ as a sum of concave supermodular terms on edges and singletons.
+
+\paragraph{Approximation and a common subdivision.}
+For a continuous $h$ as in the theorem choose the center $c$ of $B$.
+For $\delta\downarrow0$, average
+$h(c+(1-\delta)(x-c)+v)$ against a smooth nonnegative unit-mass
+kernel supported on $\|v\|_\infty<\delta\min_i(u_i-l_i)/4$.
+Arguments stay inside $B$ even for $x$ in a neighborhood of $B$.
+The resulting functions are smooth, concave and supermodular on $B$,
+and retain the zero rectangle differences on nonedges. Each translated
+contraction preserves coordinatewise meet and join. Subtracting
+$\delta\|x\|^2$ preserves the mixed differences and gives a uniform
+strict concavity bound for each $\delta$. The resulting $h_\delta$
+converge uniformly to $h$ by uniform continuity.
+
+Let $K_i=\{l_i,u_i\}\cup\{x_i:x\in X\}$. Decompose $h_\delta$ by
+the smooth argument. Replace each edge term by the ordinary concave
+tent at its heights on the product $K_i\times K_j$, and each singleton
+term by its linear interpolation on $K_i$. Each replacement lies
+below the term and agrees on its knots by concavity. The product grid
+is min--max closed, its heights are tight and discretely supermodular,
+and hence its planar tent is supermodular by
+\cite[Theorem~3.4]{rstu}. The sum $T_\delta$ of replacements retains
+the forest interaction identities, is concave and supermodular, and
+agrees with $h_\delta$ on the whole product grid $\prod_i K_i$.
+
+For each edge $ij$, take all lines through distinct points of
+$K_i\times K_j$ in its coordinate plane. Lift these lines to
+hyperplanes in $B$ and add the hyperplanes $x_i=k$ for all $k\in K_i$.
+Their common subdivision is finite and independent of $\delta$:
+every edge of a projected tent cell has endpoints among its grid
+knots. Thus every $T_\delta$ is affine on each cell. Moreover,
+\[
+ \min_{v\in\operatorname{vert}(B)} h_\delta(v)
+ \ \le\ T_\delta(x)\ \le\ h_\delta(x)\qquad(x\in B).
+\]
+The lower bound follows from concavity and agreement at the corners.
+The nodal values on the common subdivision are consequently bounded;
+simultaneous convergence on its finite vertex set along a subsequence
+implies uniform convergence on every cell by convex combinations.
+The limit $T$ has all the asserted inequalities, equalities and
+interaction identities. If $h$ is an MLE, equality at the observations
+requires equality of the two exponential integrals by optimality.
+Continuity and $T\le h$ then give $T=h$ throughout $B$.
+\hfill$\square$

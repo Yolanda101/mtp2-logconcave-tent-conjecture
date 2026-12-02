@@ -1,0 +1,156 @@
+\section{An interior observation rules out the proposed subdivision}
+\label{sec:localization}
+
+Algorithm~9 of Robeva, Sturmfels, Tran and Uhler starts with the
+ordinary log-concave maximum likelihood estimator. When its subdivision
+has a wall that is not bimonotone, the algorithm intersects the sample
+hull with the hyperplanes of its bimonotone facets. Conjecture~5.5
+asserts that the logarithm of the constrained estimator is affine on
+every cell of the resulting arrangement. We disprove this prediction
+with five rational sites in dimension three. The sample hull already
+equals the support required by total positivity.
+
+\paragraph{The design.}
+Let $P$ be the tetrahedron with vertices
+\[
+ A=(0,0,0),\quad B=(0,0,1),\quad C=(0,1,1),\quad D=(2,2,2).
+\]
+Equivalently, $P$ is given by
+\[
+ x_1\ge0,\qquad x_2\ge x_1,\qquad x_3\ge x_2,\qquad
+ x_3\le 1+x_1/2 .
+\]
+In fact the barycentric coordinates in the order $A,B,C,D$ are
+$1-x_3+x_1/2,\ x_3-x_2,\ x_2-x_1,\ x_1/2$.
+Each defining halfspace is closed under coordinatewise minimum and
+maximum. This follows directly from the monotonicity of the scalar
+bound in each displayed inequality. Put
+\[
+ z=(4/5,11/10,6/5),\qquad
+ (\lambda_A,\lambda_B,\lambda_C,\lambda_D)=(1/5,1/10,3/10,2/5).
+\]
+These are the barycentric coordinates of $z$. The five sites form the chain
+$A\le B\le C\le z\le D$, so the sample is itself min-max closed.
+Assign mass $1-\varepsilon$ to $z$ and $\varepsilon\lambda_v$ to each vertex
+$v$, where $\varepsilon=10^{-6}$. Equivalently, the multiplicities at
+$A,B,C,D,z$ are $2,1,3,4,9{,}999{,}990$.
+
+For a concave log-profile $h$ on $P$, write its normalized log-likelihood
+per observation as
+\[
+ L(h)=(1-\varepsilon)h(z)+
+       \varepsilon\sum_v\lambda_vh(v)-\log\int_P e^{h(x)}\,dx .
+\]
+Any density with finite likelihood can be restricted to $P$ and normalized.
+Restriction preserves both log-concavity and total positivity because $P$
+is convex and min-max closed. The five positive masses force all four
+vertex heights to be finite for any maximizing profile.
+
+\paragraph{Attainment for this sample.}
+For completeness, the deterministic design has a maximizer in both the
+ordinary and the constrained model. Take upper semicontinuous concave
+profiles, shift each to have maximum zero on $P$, and write
+$M=-\min_v h(v)$. Then $-M\le h\le0$ throughout $P$. The copy of $P$
+contracted about a maximizer by the factor $(1+M)^{-1}$ has
+$h\ge-1$, and hence
+\[
+ L(h)\le -\varepsilon\min_v(\lambda_v) M
+               +3\log(1+M)+1-\log\operatorname{vol}(P).
+\]
+Thus $M$ stays bounded on any maximizing sequence. Bounded concave
+functions on $P$ are equi-Lipschitz on each compact subset of its interior
+when they share a uniform bound. Subsequence extraction gives local uniform
+convergence there, and bounded convergence gives convergence of the
+integrals. Take the upper semicontinuous concave extension of the limit to
+$P$. At a boundary point $x$ its value is the limit along
+$(1-s)x+sz$ as $s\downarrow0$. Concavity along this segment shows that
+the extension dominates the limsup of the sample heights at $x$.
+If the original profiles were supermodular, so is this extension:
+contraction toward $z$ commutes with coordinatewise minimum and maximum,
+places every point of $P$ in its interior, and permits passage to the
+limit in the four-point inequality. These facts give attainment.
+
+\paragraph{A likelihood bound for profiles affine along a segment.}
+The closed Euclidean ball of radius $r=1/20$ centered at $z$ is in $P$.
+This follows by dividing each of the four facet slacks by the length of
+its normal. Assume that $h$ is affine on the centered diameter of this
+ball in some direction $u$, with $\|u\|_2=1$. Let $p$ interpolate $h$
+affinely at the four vertices, let $q=h-p$, and put $b=q(z)$. Concavity
+gives $q\ge0$ on $P$. Since $p(z)=\sum_v\lambda_vh(v)$, the
+data term in $L(h)$ equals $h(z)-\varepsilon b$.
+
+For $0<t\le1/2$, consider the solid cylinder
+\[
+ K_t=\{z+(1-t)a u+t v:
+     |a|\le r,\ v\perp u,\ \|v\|_2\le r\}.
+\]
+Every such point is the convex combination of $z+a u$ and $z+v$.
+For opposite points $x,2z-x$ in this cylinder, $q\ge0$, concavity,
+and affinity on the diameter give
+\[
+ \frac{h(x)+h(2z-x)}2
+ \ge p(z)+(1-t)\frac{q(z+a u)+q(z-a u)}2
+ =h(z)-t b .
+\]
+By symmetry and the arithmetic-geometric mean inequality,
+$\int_P e^h\ge \operatorname{vol}(K_t)e^{h(z)-t b}$.
+The cylinder has volume $2\pi r^3(1-t)t^2\ge\pi r^3t^2$.
+With $t=(2+b)^{-1}$, we obtain
+\[
+ L(h)\le 1-\log(\pi r^3)+2\log(2+b)-\varepsilon b
+ \le U:=2\log(2/\varepsilon)-1+2\varepsilon-\log(\pi r^3).
+ \tag{L1}
+\]
+The last bound maximizes the preceding expression over $b\ge0$.
+
+\paragraph{A feasible profile that exceeds the bound.}
+On $P$ put $H(x)=-\|x-z\|_1/\varepsilon$, and set its exponential to zero
+off $P$. This profile is concave. Its four-point inequality on $P$ is an
+equality since the log-profile is a sum of univariate functions. Its
+density therefore satisfies MTP$_2$ after normalization. The
+$\lambda$-weighted mean of the four vertex distances to $z$ equals $58/25$.
+The integral over $P$ is at most the integral $(2\varepsilon)^3$ over
+$\mathbb R^3$ of the unrestricted Laplace kernel. Consequently
+\[
+ L(H)\ge T:=3\log(1/\varepsilon)-\log 8-58/25 ,\qquad
+ T-U=\log\!\left(\frac{\pi}{256000\varepsilon}\right)
+                 -\frac{33}{25}-2\varepsilon>\frac23.
+ \tag{L2}
+\]
+For the rational certificate of the last inequality, $\pi>3$ and
+$e<3$ give $\pi/(256000\varepsilon)>9>e^2$, and
+$2-33/25-2\varepsilon>2/3$.
+
+\paragraph{The subdivision computed by the algorithm.}
+The ordinary log-concave estimator on these five sites is a tent:
+replacing any feasible log-profile by its concave tent through its
+observed heights preserves the data term and can only decrease the
+integral. This tent on a simplex with one interior observation has two
+possibilities. If its height at $z$ equals the affine interpolant through
+the vertices, it is affine. If the height is strictly higher, its four
+tetrahedra are the cones from $z$ over the four boundary facets. Indeed,
+after subtracting that affine interpolant, the lifted vertex heights
+are zero and the only positive height is at $z$. The affine possibility
+is ruled out by (L1)--(L2), since every affine profile obeys (L1), and
+the ordinary optimum is at least $L(H)$.
+
+The six interior triangular walls of this star are spanned by $z$ and a
+tetrahedron edge. The following integer normals are obtained by taking
+the cross product of the edge direction with the displacement from its
+initial vertex to $z$.
+\[
+\begin{array}{c|rrrrrr}
+\text{edge}&AB&AC&AD&BC&BD&CD\\ \hline
+\text{normal}&(-11,8,0)&(1,8,-8)&(1,-4,3)&(1,0,-4)&(-7,4,6)&(1,4,-6)
+\end{array}
+\]
+A bimonotone normal has at most two nonzero entries, of opposite signs
+when there are two. Only $AB$ and $BC$ qualify. The boundary planes add
+no interior cuts. The two selected interior planes intersect in the line
+through $z$ with direction $(8,11,2)$. Its radius-$r$ segment on either
+side of $z$ stays in one face of the arrangement. Any continuous profile
+affine on its cells, including every profile on a coarsening, is affine
+on that segment. Inequality (L1) bounds every such profile, whereas (L2)
+provides a strictly better feasible MTP$_2$ fit. This disproves the
+subdivision assertion of Conjecture~5.5. If the interior observation is retained as a marked site, the cells of the prescribed arrangement are the same. The five-extreme-point example in Section~\ref{sec:five-points} also avoids any convention about retaining such sites. The argument leaves open whether
+the optimum is piecewise affine on some other finite subdivision.

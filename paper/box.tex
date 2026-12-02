@@ -1,0 +1,194 @@
+\section{An exact constrained fit on the two-cube configuration}
+\label{sec:box}
+
+Let $D=[0,1]^2\times[0,2]$ and let $G=\{0,1\}^2\times\{0,1,2\}$.
+This is the non-tidy configuration in Robeva, Sturmfels, Tran and
+Uhler (2021, Example~5.4). We give positive weights on all twelve
+sites for which the ordinary and constrained estimates each have
+one interior wall. The ordinary wall is oblique, while the constrained
+wall is horizontal. All densities below vanish off $D$.
+
+\paragraph{The weights and the two estimates.}
+Cut $D$ by the two planes $z=1$ and $x+y+z=2$, and triangulate the
+resulting cells by pulling their vertices in lexicographic order.
+A pulling triangulation cones the first vertex to the recursively
+triangulated facets not containing it, and restricts to the same
+construction on each face. No extra vertices occur here.
+Indeed, within each unit cube the oblique plane cuts at an integer
+level of the coordinate sum, and the sums at the ends of a cube edge
+differ by one. A cut polytope thus has only cube vertices.
+Every site of $G$ is a vertex of some cell and is used.
+Write $\lambda_v$ for its continuous piecewise-affine nodal basis
+function (one at $v$, zero at other sites). Fix $a=10000$ and define
+\[
+ g_a(x,y,z)=\frac{\exp(-a|x+y+z-2|)}
+                  {\int_D\exp(-a|u_1+u_2+u_3-2|)\,du},
+ \qquad \mu_a(v)=\int_D \lambda_v g_a,\qquad
+ m_a=\int_D |z-1|g_a.
+\]
+These integral formulas specify the data weights exactly. They are
+positive and sum to one. The ordinary log-concave maximum likelihood
+density is $g_a$. The log-concave MTP$_2$ maximum likelihood density
+on the same data is
+\[
+ f_*(x,y,z)=\frac{t\exp(-t|z-1|)}{2(1-e^{-t})},
+ \qquad
+ \frac1t-\frac1{e^t-1}=m_a,\qquad t>0.                 \tag{B1}
+\]
+In particular, Algorithm~9 of Robeva et al. produces no interior
+wall, and its subdivision cannot refine that of $\log f_*$.
+The conclusion for Conjecture~5.5 uses the subdivision itself and is
+independent of how unused sites are recorded in its vertex list.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round]
+\foreach \shift/\kind in {0/0,6.0/1}{
+  \begin{scope}[shift={(\shift,0)}]
+  \begin{scope}[x={(2.2cm,-0.4cm)},y={(0.85cm,1.38cm)},z={(0cm,1.12cm)}]
+    \draw[gray!60] (0,0,0)--(0,1,0)--(1,1,0)
+       (0,1,0)--(0,1,2) (0,0,2)--(0,1,2)--(1,1,2);
+    \ifnum\kind=0
+      \filldraw[fill=blue!22,draw=blue!65!black,line width=.8pt]
+        (0,0,2)--(1,0,1)--(1,1,0)--(0,1,1)--cycle;
+    \else
+      \filldraw[fill=orange!32,draw=orange!65!black,line width=.8pt]
+        (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+    \fi
+    \draw[black!70] (0,0,0)--(1,0,0)--(1,1,0)
+       (0,0,0)--(0,0,2)--(1,0,2)--(1,1,2)--(1,1,0)
+       (1,0,0)--(1,0,2);
+    \node[font=\footnotesize,below left] at (0,0,0) {$0$};
+    \node[font=\footnotesize,below] at (0.58,0,0) {$x$};
+    \node[font=\footnotesize,below right] at (1,0.55,0) {$y$};
+    \node[font=\footnotesize,left] at (0,0,1.4) {$z$};
+    \node[font=\footnotesize,left] at (0,0,2) {$2$};
+  \end{scope}
+  \ifnum\kind=0
+    \node[font=\small] at (1.4,-.98) {Ordinary fit, $x+y+z=2$};
+  \else
+    \node[font=\small] at (1.4,-.98) {Constrained fit, $z=1$};
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{The shaded plane is the fold of the fitted log-density on the same box and the same weighted observations. It is the boundary between the two maximal affine regions in each fit.}
+\end{figure}
+
+\paragraph{Ordinary optimality.}
+For a normalized log-concave candidate $f$ of finite score,
+concavity gives $\sum_{v\in G}\lambda_v(u)\log f(v)\leq\log f(u)$
+on $D$. Integration against $g_a$ and the nonnegativity of relative
+entropy give
+\[
+   \sum_v\mu_a(v)\log f(v)
+   \leq\int_D g_a\log f
+   \leq\int_D g_a\log g_a
+   =\sum_v\mu_a(v)\log g_a(v).
+\]
+The last equality uses the interpolation of $\log g_a$ on the
+triangulation. Equality in the relative entropy bound forces $f=g_a$ almost
+everywhere.
+The two maximal affine regions of $\log g_a$ are separated solely by
+$x+y+z=2$. The auxiliary plane $z=1$ affects only the integration
+weights. The oblique plane has three nonzero normal components.
+All other facets lie on the boundary of $D$, so extending the
+bimonotone facets in Algorithm~9 leaves the single cell $D$.
+
+\paragraph{A finite certificate of supermodular order.}
+Let $U,V$ be independent uniform random variables on $[0,1]$,
+put $Z_0=2-U-V$, and take an independent $W$ with density
+$(a/2)e^{-a|w|}$ on the real line. Conditional on
+$A=\{0\leq Z_0+W\leq2\}$, the vector $(U,V,Z_0+W)$ has density $g_a$.
+Define $\mu_0(v)=\mathbb E[\lambda_v(U,V,Z_0)]$; the subscript $0$
+here denotes zero noise. The plane $z=2-x-y$ projects onto the unit
+square, and $z=1$ divides it into two triangles of equal projected
+area. Each of the three barycentric coordinate functions has mean
+$1/3$ on its triangle. Thus $\mu_0$ is the empirical measure of six
+observations. The sites $(0,0,2),(1,1,0),(0,1,1),(1,0,1)$ have
+respective multiplicities $1,1,2,2$. The first two marginals are fair
+Bernoulli and the third has masses $(1/6,2/3,1/6)$.
+
+Write $Q_s$ for the product of the three one-dimensional marginals
+of $\mu_s$ for $s\in\{0,a\}$. For an elementary unit coordinate square
+$F$ of $G$, write $A_F$ for the signed measure assigning $+1$ to its
+coordinatewise minimum and maximum and $-1$ to its other two corners.
+Its integral against every supermodular function is nonnegative.
+There are eleven squares. Group them under interchange of $x,y$ and
+simultaneous reflection $(x,y,z)\mapsto(1-x,1-y,2-z)$. Label an orbit
+by its lexicographically smallest doubled center. The following table
+gives the coefficients in the identity $Q_0-\mu_0=\sum_F c_F A_F$:
+\[
+\begin{array}{c|cccc}
+ \text{orbit} &(0,1,1)&(0,1,3)&(1,1,0)&(1,1,2)\\ \hline
+ \text{number of squares}&4&4&2&1\\
+ 72c_F&1&5&1&4
+\end{array}                                                   \tag{B2}
+\]
+This is an equality of signed measures at all twelve sites and can be
+checked by addition. Strict positivity of the coefficients will cover
+the finite value of $a$.
+
+For an explicit bound let $r=\Pr(A^c)$.
+The two Laplace tails and the symmetry of $Z_0$ give
+$r=((1-e^{-a})/a)^2\leq a^{-2}$.
+On any tetrahedron, $|\partial_z\lambda_v|\leq2$.
+For a vertex of the tetrahedron this follows by solving the affine
+interpolation equations based at a different vertex: the denominator
+is a nonzero integer determinant, and the numerator is a two-by-two
+minor with entries in $\{-1,0,1\}$. Other nodal functions vanish on
+the tetrahedron. Continuity gives the same Lipschitz bound along
+vertical line segments, across all cells. On $A$ this implies
+$\sum_v|\lambda_v(U,V,Z_0+W)-\lambda_v(U,V,Z_0)|\leq24|W|$.
+Conditioning a random probability vector on $A$ changes its
+expectation by at most $2r$ in $\ell_1$. Since
+$\mathbb E|W|=a^{-1}$, it follows that
+\[
+ \|\mu_a-\mu_0\|_1\leq
+ b_a:=\frac{24}{a(1-a^{-2})}+2a^{-2}.
+\]
+The corresponding difference for the two products $Q_s$ is bounded
+by $3b_a$, by telescoping and contraction under marginalization.
+Hence $E=(Q_a-\mu_a)-(Q_0-\mu_0)$ has zero one-dimensional marginals
+and $\|E\|_1\leq4b_a<1/72$.
+
+For completeness, any signed measure $E$ with zero one-dimensional
+marginals has an expansion $\sum_F e_F A_F$ with
+$|e_F|\leq\|E\|_1$. Let $d_k=\delta_{k+1}-\delta_k$ for adjacent
+levels on each axis. Expand the first and second factors of each
+point mass by $\delta_p=\delta_0+\sum_{k<p}d_k$. The term with two
+differences is retained on each $z=r$ slice: its coefficient for
+$d_k\otimes d_l\otimes\delta_r$ is
+$\sum_{p_1>k,p_2>l,p_3=r}E(p)$. For each term with a single
+difference expand the third factor in the same way.
+This gives $d_k\otimes\delta_0\otimes d_j$ and
+$\delta_0\otimes d_l\otimes d_j$ with the corresponding two-coordinate
+tail sums. Every remaining term cancels because the one-dimensional
+marginals vanish. Each retained coefficient is a subset sum of $E$.
+Adding this expansion to (B2) proves that $Q_a-\mu_a$ is a positive
+combination of elementary squares. Thus $\mu_a\leq_{\rm sm}Q_a$.
+
+\paragraph{Constrained optimality.}
+Nodal interpolation preserves $x,y,z$ and $|z-1|$, since $z=1$
+was included in the triangulation. Central reflection leaves $g_a$
+invariant, so the first two marginals of $\mu_a$ are fair Bernoulli
+and the third has masses $(m_a/2,1-m_a,m_a/2)$. In particular these
+claims do not require a symmetric choice of triangulation.
+Since $|z-1|\leq1$ and $\sum_v \mu_0(v)|v_3-1|=1/3$,
+$|m_a-1/3|\leq b_a<1/6$. The moment also has the closed form
+\[
+  m_a=\frac{1/3+2(a-1+e^{-a})/a^3-(1+1/a)r}{1-r}.
+\]
+Indeed $T=Z_0-1$ has density $1-|u|$ on $[-1,1]$ and
+$\mathbb E(|T+W|\mid T)=|T|+a^{-1}e^{-a|T|}$. On the rejected
+event $|T+W|>1$, the excess over one is exponential of mean $1/a$
+by the Laplace tail formula. Conditioning yields the stated moment.
+For $a=10000$, $m_a\simeq0.3333333467$ and $t\simeq2.14912560$.
+Section~\ref{sec:factorization} now gives
+the product of the three one-dimensional fits. The first two are
+uniform; the symmetric third fit has log-density equal to a constant
+minus $t|z-1|$. Its fitted mean absolute deviation equals $m_a$,
+which gives (B1). The left side of (B1) decreases strictly from
+$1/2$ to zero, because its derivative is minus the variance of the
+exponentially tilted variable on $[0,1]$. Thus $t>0$ and the
+horizontal wall is genuine.\hfill$\square$

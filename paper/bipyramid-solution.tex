@@ -1,0 +1,224 @@
+\section{The exact constrained estimator on the five-point bipyramid}
+\label{sec:bipyramid-solution}
+
+Let $P$ be the convex hull of the five sites
+\[
+ A=(0,0,0),\ B=(6,0,0),\ C=(6,4,0),\ D=(8,4,2),\ E=(6,4,3/2).
+\]
+We also write $p_1,\ldots,p_5$ in this order. Section~\ref{sec:five-points} gives the six facet inequalities and the ordinary fit for the 60-observation sample.
+The result below applies to \emph{every} assignment of positive weights
+to these five sites. For the 60 observations of that section we
+identify the constrained log-density up to the solution of four
+strictly identifiable moment equations.
+
+\paragraph{The three profiles.}
+Define, on $P$,
+\[
+ U=-\tfrac16(x-2y)_+,\qquad
+ V=\min\{2z/3,y-2z\},\qquad
+ W=\tfrac23\{z-(x-6)_+\}.
+\]
+Each profile is concave and supermodular. The only nonaffine term of
+$U$ is a negative hinge with opposite signs on its two coordinates.
+The same is true of $V=2z/3-(8z/3-y)_+$, and $W$ adds a univariate
+concave hinge to an affine profile. In particular any affine function
+plus a nonnegative combination of $U,V,W$ is feasible on $P$.
+The three profiles have nodal values $(-1,0,0)$ at $B$,
+$(0,1,1)$ at $E$, and $(0,0,0)$ at $A,C,D$.
+
+\paragraph{Theorem.}
+Every finite-score feasible log-profile on $P$ has a pointwise smaller
+or equal feasible piecewise-affine replacement with identical sample
+heights. According to the sign of its single nonaffine data contrast,
+the replacement is affine, is affine plus a positive multiple of $U$,
+or is affine plus a nonnegative combination of $V,W$. Consequently
+maximizing the likelihood over this five-site problem reduces exactly
+to the convex minimization
+\[
+ \min_{\theta\in\mathbb R^3,\,(s,t,v)\in[0,\infty)^3}
+ \left\{\log\int_P e^{\theta\cdot u+sU(u)+tV(u)+vW(u)}\,du
+ -\sum_{i=1}^5 w_i[\theta\cdot p_i+sU(p_i)+tV(p_i)+vW(p_i)]\right\}.
+ \tag{P1}
+\]
+There is a maximizing version with at most four maximal affine regions.
+
+\paragraph{Proof.}
+The unique affine dependence, up to scaling, is $A+C+3D=B+4E$.
+For a given log-profile $h$, write
+$\delta=h(A)+h(C)+3h(D)-h(B)-4h(E)$.
+If $\delta=0$, an affine function interpolates all five heights and
+is bounded above by $h$ throughout $P$, by concavity.
+
+Suppose $\delta>0$. Subtract the affine interpolant on $A,C,D,E$
+and divide by $\delta$, writing $h$ again for the resulting profile.
+It takes the value $-1$ at $B$ and zero at the other four sites. Set
+\[
+ J=(6,3,3/2)=\tfrac14 A+\tfrac34 D,\qquad K=(6,3,0).
+\]
+Concavity forces $h(J)\ge0$. Since $C\wedge J=K$ and $C\vee J=E$,
+supermodularity gives
+\[
+ h(K)\ge h(C)+h(J)-h(E)\ge0.
+\]
+The half of $P$ with $x\le2y$ has vertex set $\{A,C,D,E,K\}$.
+The other half is the tetrahedron with vertices $A,B,D,K$.
+On both cells $U$ is affine and lies below $h$ at every vertex. Thus
+$h\ge U$ on $P$. Because $U$ has the required heights, it is the
+pointwise least feasible profile in this normalization. This shows
+how a sample inequality forces a fold that the ordinary estimator
+in Section~\ref{sec:five-points} missed.
+
+Suppose $\delta<0$. Subtract the affine interpolant on $A,B,C,D$
+and divide by $-\delta/4$ so that $h(E)=1$ and all other data heights
+are zero. In addition to $J$ set
+\[
+ N=(15/2,4,3/2)=\tfrac14 C+\tfrac34D,\qquad
+ R=(15/2,3,3/2)=\tfrac14 B+\tfrac34D.
+\]
+Concavity forces $h(J),h(N),h(R)\ge0$. The meet and join of $R,E$
+are $J,N$, so $h(J)+h(N)\ge h(E)+h(R)\ge1$. There is therefore a
+$\lambda\in[0,1]$ with $\lambda\le h(J)$ and $1-\lambda\le h(N)$.
+At the two additional vertices, the data of $V,W$ are
+\[
+   (V(J),W(J))=(0,1),\qquad (V(N),W(N))=(1,0).
+\]
+The table gives the cells cut out on $P$ by the two fold planes.
+A sign $-$ denotes the corresponding weak inequality $\le0$ and
+$+$ denotes $\ge0$.
+\[
+\begin{array}{cc|l}
+ x-6&3y-8z&\text{vertices}\\ \hline
+ -&-&A,B,E,J\\
+ -&+&A,B,C,E\\
+ +&-&B,D,E,J,N\\
+ +&+&B,C,E,N
+\end{array}
+\]
+For a direct check of either subdivision, intersect triples of
+boundary planes from the six defining halfspaces of $P$ in
+Section~\ref{sec:five-points} and the chosen cuts. Retain solutions
+of independent triples satisfying all inequalities. This enumerates
+all vertices and gives the displayed lists; the complete rational
+calculation is in \texttt{verification/bipyramid\_cells.py}.
+The candidate $(1-\lambda)V+\lambda W$ is affine on each listed cell,
+agrees with $h$ at the five original sites, and is bounded above by
+$h$ at $J,N$. Concavity proves the same inequality throughout $P$.
+Undoing the normalization yields the desired replacement.
+
+The positive domain of every competitor with finite sample score
+contains $P$. Restriction to this convex, min--max closed support
+and normalization can only improve its score, so the argument
+applies to the original density problem. The replacements preserve
+the data term and decrease the normalizing integral. All terms in
+(P1) are feasible, and the objective is convex by the log-partition
+inequality. Attainment for positive vertex weights follows, for
+example, by the compact-hull argument in Section~\ref{sec:localization}:
+after normalizing the maximum of $h$ to zero, that proof uses only a
+positive lower bound on the vertex masses to bound the negative
+minimum of the vertex heights. The a.e. unique fitted density follows
+from strict H\"older inequality unless the optimizing log-profiles
+differ by a constant. Each branch above uses at most two fixed planes,
+giving the asserted upper bound of four cells.\hfill$\square$
+
+\paragraph{An exact branch criterion for every choice of weights.}
+Let $m=\sum_iw_i p_i$ and let $q_m$ be the best normalized log-affine
+density on $P$, characterized by $\mathbb E_{q_m}u=m$.
+Positive vertex weights place $m$ in the interior of $P$, which gives
+existence and uniqueness of the affine tilt by the coercivity argument
+in Section~\ref{sec:five-points}. Write $e=w_E$ and let
+$L_0(x,y,z)=-2x/3+y+2z/3$. The values of $L_0$ on $A,B,C,D,E$ are
+$(0,-4,0,0,1)$, hence $L_0(m)=e-4w_B$. Define the two
+thresholds, determined by the data mean alone, by
+\[
+ e_-(m)=L_0(m)-4\mathbb E_{q_m}U,
+ \qquad e_+(m)=\min\{\mathbb E_{q_m}V,\mathbb E_{q_m}W\}.
+ \tag{P4}
+\]
+Both $4U+V$ and $4U+W$ interpolate $L_0$ at all sample sites.
+Their concavity puts each above $L_0$ on $P$. Each is strictly above it
+on an open subset: $4U$ has a genuine interior fold, and adding another
+concave function cannot cancel a strict concavity inequality across
+that fold. Positivity of $q_m$ now gives $e_-(m)<e_+(m)$.
+
+At $q_m$ the likelihood derivatives along $U,V,W$ are, respectively,
+$(e_-(m)-e)/4$, $e-\mathbb E_{q_m}V$, and $e-\mathbb E_{q_m}W$.
+All affine score derivatives vanish. If $e_-(m)\le e\le e_+(m)$,
+all three feasible hinge derivatives are nonpositive. By convexity
+of (P1), the affine fit $q_m$ is the global optimum, including at
+the endpoints. If $e<e_-(m)$, a small step along $U$ strictly improves
+the fit, with $\delta>0$. An optimizer with $\delta<0$ would give
+an improving profile with $\delta=0$ by interpolation with this
+step and concavity of the likelihood in log-profiles. The affine
+replacement rules this out, and also excludes $\delta=0$ at the
+optimum. Thus only the single $U$ fold is needed. If $e>e_+(m)$,
+a small step along $V$ or $W$ strictly improves the fit with $\delta<0$.
+The same interpolation argument gives the $V,W$ branch. These three
+alternatives classify the maximizer for every attainable pair $(m,e)$.
+
+The coefficients in the last branch can be found without comparing
+subdivisions. For a density proportional to
+$\exp\{\theta\cdot u+tV+vW\}$ on $P$ they satisfy
+\[
+ \mathbb E u=m,\qquad
+ \mathbb E V\ge e,\quad \mathbb E W\ge e,\qquad
+ t(\mathbb E V-e)=v(\mathbb E W-e)=0,\quad t,v\ge0 .
+\]
+These are the sufficient first-order conditions for this branch of
+the convex problem. The plane $3y=8z$ occurs exactly when $t>0$,
+and $x=6$ occurs exactly when $v>0$, since their interior folds
+lie in distinct hyperplanes.
+
+\paragraph{Which branch fits the 60 observations?}
+For multiplicities $(19,1,19,17,4)$, Section~\ref{sec:five-points}
+certifies a strictly positive score at $q_m$ along $-(x-2y)_+=6U$.
+By (P4) this places the sample strictly in the regime $e<e_-(m)$.
+Thus the exact maximizing density on $P$ is
+\[
+ \widehat f(u)=
+ \frac{\exp\{\theta\cdot u-\kappa(x-2y)_+\}}
+ {\int_P\exp\{\theta\cdot s-\kappa(s_1-2s_2)_+\}\,ds},
+ \qquad \kappa>0 .                                      \tag{P2}
+\]
+It is zero off $P$ and has exactly two full-dimensional affine
+log-regions. The plane $x=2y$ cuts off the tetrahedron $A,B,D,K$;
+the complementary cell also has nonempty interior.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+\foreach \panel/\labeltext in {0/{Ordinary log-concave fit},1/{MTP$_2$ log-concave fit}}{
+\begin{scope}[shift={(6.2*\panel,0)},x=1.25cm,y=1.05cm]
+% Coordinates are translated from the section z=1 by (4,2).
+\fill[gray!10] (0,0)--(3,0)--(3,2)--(2,2)--(0,0.666667)--cycle;
+\ifnum\panel=0
+\fill[blue!12] (0,0)--(3,0)--(3,2)--cycle;
+\draw[blue!70!black,line width=1pt] (0,0)--(3,2);
+\else
+\fill[orange!22] (0,0)--(3,0)--(3,1.5)--cycle;
+\draw[orange!65!black,line width=1pt] (0,0)--(3,1.5);
+\fi
+\draw[black!65] (0,0)--(3,0)--(3,2)--(2,2)--(0,0.666667)--cycle;
+\node[anchor=north east,font=\scriptsize] at (0,0) {$(4,2)$};
+\node[anchor=west,font=\scriptsize] at (3,2) {$(7,4)$};
+\ifnum\panel=1
+\node[anchor=west,font=\scriptsize] at (3,1.48) {$(7,3.5)$};
+\fi
+\node[font=\small] at (1.5,-.63) {\labeltext};
+\end{scope}}
+\end{tikzpicture}
+\caption{The same cross-section $z=1$ of the five-site support. The ordinary fold has equation $2x-3y=2$ on this slice. Imposing MTP$_2$ moves the fold to $x=2y$. Labeled points give $(x,y)$ coordinates.}
+\end{figure}
+
+The parameters in (P2) are the unique solution with $\kappa>0$ of
+\[
+ \mathbb E_{\widehat f}(X,Y,Z)=(14/3,8/3,2/3),\qquad
+ \mathbb E_{\widehat f}(X-2Y)_+=1/10 .                     \tag{P3}
+\]
+These are the interior first-order conditions. Strict identifiability
+follows from the positive-definite covariance of the sufficient
+statistic $(X,Y,Z,(X-2Y)_+)$. An almost-sure affine relation would
+hold everywhere on $P$ by continuity and positivity in its interior.
+Testing it first on the cell where the hinge vanishes and then on the
+cell where it is positive eliminates every nonconstant coefficient.
+The sufficient statistic values at the sample yield the right sides
+of (P3) exactly.

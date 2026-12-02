@@ -1,0 +1,19 @@
+\section{A nonbinary tidy configuration in every dimension at least three}
+\label{sec:tidy}
+Let $v_k$ have its first $k$ coordinates one and its remaining coordinates zero, for $k=0,\ldots,d$. Choose any $0=t_0<t_1<\cdots<t_m=1$, with $m\ge2$, and take the sites
+\[
+ v_0,\ldots,v_{d-2},\qquad w_j=(1,\ldots,1,t_j)\quad(0\le j\le m).
+\]
+They form a chain. Their convex hull is the full-dimensional order simplex
+$1\ge x_1\ge\cdots\ge x_d\ge0$, which is closed under coordinatewise minimum and maximum. In particular both hull assumptions of Conjecture~3.5 hold. The last coordinate takes $m+1$ distinct values.
+
+Assign arbitrary heights $b_k,c_j$ to the two groups of points. Let $H$ be the univariate concave tent on the heights $(t_j,c_j)$. In any convex representation of $x$, the coefficients at $v_k$ are forced to be $x_k-x_{k+1}$ for $0\le k\le d-2$, with $x_0=1$. The remaining mass is $x_{d-1}$, and its mean last coordinate, after division by this mass, is $x_d/x_{d-1}$. Maximizing the interpolated height over all representations gives exactly
+\[
+ h(x)=\sum_{k=0}^{d-2}(x_k-x_{k+1})b_k
+      +x_{d-1}H(x_d/x_{d-1})
+\]
+when $x_{d-1}>0$, with the last term zero on $x_{d-1}=0$.
+
+Write $H(u)$ as an affine function minus $\sum_j a_j(u-t_j)_+$ with $a_j\ge0$. Then $h$ is affine minus $\sum_j a_j(x_d-t_jx_{d-1})_+$. Each negative hinge is supermodular: its increment on increasing $x_d$ is nondecreasing as $x_{d-1}$ increases, since the slope of $-s_+$ is nonincreasing in $s$. The other coordinates contribute no mixed increments. Hence the tent is supermodular for every choice of heights, and in particular for every tight choice. This contradicts the stated necessary condition in Conjecture~3.5. It gives positive instances of finite representation for all positive sample weights by \cite[Theorem~3.3]{rstu}.
+
+Arbitrarily many of these folds can occur in an actual fitted profile. Choose base heights $c_j=-t_j^2$ on the subdivided edge, so that every internal slope change is strict, and take the other heights to be zero. For its normalized exponential density $f$, triangulate by joining each consecutive edge segment to $v_0,\ldots,v_{d-2}$. Give each sample site mass $\int\lambda_i f$, where $\lambda_i$ is its continuous nodal barycentric coordinate. These masses are positive and sum to one. For any normalized log-concave competitor $e^g$, concavity gives $\sum_i (\int\lambda_i f)g(x_i)\le\int fg\le\int f\log f$, the last inequality by Jensen. Equality holds for $g=\log f$, which equals its barycentric interpolant. Thus $f$ itself is the constrained fit with all $m$ affine pieces. This concerns deterministic configurations and makes no assertion about tidiness for a random continuous sample.

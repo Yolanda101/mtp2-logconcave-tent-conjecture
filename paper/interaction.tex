@@ -1,0 +1,176 @@
+\section{Two interacting folds on an open set of empirical weights}
+\label{sec:interaction}
+
+Consider the same non-tidy design $G=\{0,1\}^2\times\{0,1,2\}$
+on $D=[0,1]^2\times[0,2]$. There is a nonempty open set in the
+$11$-dimensional simplex of positive weights on $G$ with the following
+property. The unique log-concave MTP$_2$ fit on $D$ has log-density
+\[
+ \begin{aligned}
+ \log q_\theta(x,y,z)&=h_\theta(x,y,z)-\log Z_\theta,\qquad
+ Z_\theta=\int_D e^{h_\theta},\\
+ h_\theta(x,y,z)&=u x+v y+w z-a|x-y|-b|y-z|,\qquad a,b>0 .
+ \end{aligned}
+ \tag{I1}
+\]
+It has four affine regions, and its two interacting pairs connect all
+three variables. No nontrivial partition of the coordinates gives
+independent blocks. The ordinary log-concave estimate differs throughout
+this open set. In particular, the result holds for samples with rational
+weights, hence for equally weighted observations with repetitions.
+
+\paragraph{A certificate at one weight vector.}
+Let $q_\theta=e^{h_\theta}/Z_\theta$ on $D$ and zero outside.
+It is log-concave. The function $-|s-t|$ is supermodular in its two
+arguments, so $q_\theta$ is MTP$_2$. For the $(x,y)$ square with levels
+zero and one and $z$ fixed, the sum of log-densities at the two aligned
+corners minus the sum at the other corners is $2a$. The corresponding
+$(y,z)$ square with $z$ at levels zero and one gives $2b$. Any nontrivial
+partition separates at least one of these pairs. Equivalently the same
+strict mixed differences occur on sufficiently close interior rectangles,
+which also excludes a product factorization almost everywhere.
+
+Define the concave function $g=-|x+z-2|$.
+There is a triangulation of $D$ using just $G$ on which both $h_\theta$
+and $g$ are affine on each simplex. On $0\le z\le1$, order the three
+numbers $x,y,z$ to obtain six tetrahedra of the unit cube. On
+$1\le z\le2$, use the six orders of $x,y,2-z$. The two triangulations
+induce the same diagonal $x=y$ on the shared face. On the first cube
+$g$ is affine. On the second, $|y-z|=z-y$, and $g$ folds along
+$x=2-z$, one of the chosen walls. All twelve vertices participate.
+
+Write $\lambda_i$ for the continuous nodal barycentric functions and
+$s_i(\theta)=\int_D \lambda_i q_\theta$. They are positive and sum
+to one. On the four sites with $y=0$, $x\in\{0,1\}$, $z\in\{1,2\}$,
+let $A$ be the signed measure with coefficients $+1$ on the
+coordinatewise minimum and maximum and $-1$ on the other two corners.
+For any supermodular $k$ finite on these sites, $A k\ge0$, where
+$A k$ denotes integration. Directly,
+\[
+ A h_\theta=0,\qquad A g=-2 .
+\]
+For fixed $\theta$ and sufficiently small $\delta>0$ take empirical
+weights $p=s(\theta)-\delta A$. For any normalized log-concave MTP$_2$
+competitor $e^k$ with finite data score, concavity gives
+$\sum_i s_i(\theta)k(i)\le\int_D q_\theta k$. Since $Ak\ge0$,
+\[
+  \sum_i p_i k(i)\le \int_D q_\theta k
+  \le \int_D q_\theta\log q_\theta
+  = \sum_i p_i\log q_\theta(i).
+ \tag{I2}
+\]
+The entropy inequality holds also if the competitor has mass outside
+$D$. Its equality condition gives uniqueness almost everywhere.
+The normalized tilt $q_\theta e^{t g}/\int_D q_\theta e^{t g}$
+is log-concave for $t\ge0$. Its empirical log-score has right derivative
+$\sum_i p_i g(i)-\int_D q_\theta g=2\delta>0$ at zero by interpolation.
+This proves the strict separation from the ordinary fit.
+
+\paragraph{Admissible barycentric weights.}
+Let $U\subset\mathbb R^G$ be the nodal values of continuous functions
+affine on each of the four closed chambers cut out by $x=y$ and $y=z$.
+For these chambers,
+\[
+       U=\operatorname{span}\{1,x,y,z,|x-y|,|y-z|\},\qquad \dim U=6.
+ \tag{I3}
+\]
+Indeed, the affine expressions on opposite sides of a shared facet
+differ by a multiple of its defining linear form. The four chambers meet
+around the line $x=y=z$ in the interior of $D$. Following their four
+adjacencies in order and equating the net change to zero, linear
+independence of $x-y$ and $y-z$ makes the jump across either plane the
+same on both sides of the other plane. This yields the representation
+and the two nonzero independent kink directions in (I3).
+
+A barycentric kernel $K$ is a measurable choice, for almost every
+point of $D$, of barycentric coordinates on the sites in its own
+chamber. The compatible triangulation above gives one such choice.
+On chamber boundaries of zero volume the choice is immaterial.
+Let $W(\theta)$ be the convex set of nodal vectors
+$\int_D K q_\theta$ over all such choices. Its affine hull is
+\[
+  \mathcal H_\theta=
+  \left\{s\in\mathbb R^G:
+    \sum_i s_i l(i)=\int_D q_\theta l\ \text{for every }l\in U\right\},
+ \tag{I4}
+\]
+with each $l$ evaluated on $D$ by its unique chamberwise-affine extension.
+Containment follows from barycentric interpolation.
+For the reverse statement, suppose the pairing with $c\in\mathbb R^G$
+is constant for all vectors in $W(\theta)$. In a chamber let $V$ be
+its design sites. The triangulation shows that $V$ spans the chamber,
+so its barycenter is interior. On a small ball about that barycenter one
+can represent nearby points on $V$ with uniformly positive coordinates:
+start with equal weights and apply a linear right inverse of the
+coordinate map on zero-sum coefficient vectors. Add and subtract on
+that ball a sufficiently small multiple of any affine relation on $V$,
+using a common kernel elsewhere. As the ball has positive $q_\theta$
+mass, $c$ annihilates that relation. Thus $c$ is affine on $V$.
+The shared facets are spanned by their design sites (they are unions
+of faces of the triangulation). The chamberwise expressions agree
+there, so $c\in U$. This proves (I4). It follows also from (I3)
+that $A$ annihilates $U$.
+
+\paragraph{Stability under arbitrary small perturbations of all weights.}
+Fix $\theta_0$ with $a,b>0$. By (I4) choose seven fixed kernels whose
+expectations are affinely independent at $\theta_0$. For $\theta$ near
+$\theta_0$ their expectations depend continuously on $\theta$ and
+remain affinely independent. Their simplex is in $W(\theta)$.
+Its barycenter $s_{\rm int}(\theta)$ has a relative ball in
+$\mathcal H_\theta$ with radius at least some $r>0$ uniformly nearby:
+a simplex with affinely independent limiting vertices has positive
+limiting distance from its barycenter to every facet. For $0<\eta<1$,
+put
+\[
+  \bar s(\theta)=(1-\eta)s(\theta)+\eta s_{\rm int}(\theta).
+\]
+Convexity gives a relative ball of radius $\eta r$ in $W(\theta)$
+about $\bar s(\theta)$. Choose $\delta>0$ first as in (I2), then
+$\eta$ sufficiently small that
+$p_* = \bar s(\theta_0)-\delta A$ is positive and
+$\sum_i (p_*)_i g(i)-\int_D gq_{\theta_0}>0$.
+This is possible by the strict $2\delta$ margin at $\eta=0$.
+
+For any probability vector $p$ close to $p_*$ match its empirical
+moments of the five functions $T=(x,y,z,|x-y|,|y-z|)$ to
+$\int_D Tq_\theta$. At $p_*$ these match at $\theta_0$ by (I4).
+In the natural parameters $(u,v,w,-a,-b)$ the derivative of this
+moment map is the covariance matrix of $T$ under $q_\theta$. It is
+positive definite by (I3), continuity and full support on $D$.
+The inverse function theorem provides a unique nearby $\theta(p)$,
+continuously varying, with both kink strengths positive.
+For this parameter $p+\delta A\in\mathcal H_{\theta(p)}$.
+By continuity its distance to $\bar s(\theta(p))$ is less than
+$\eta r$ for all $p$ sufficiently close to $p_*$. Hence
+$p+\delta A\in W(\theta(p))$. Using its barycentric kernel in (I2)
+proves that $q_{\theta(p)}$ is the full constrained fit.
+The strict ordinary score derivative for $g$ persists by continuity.
+This proves openness in the entire weight simplex.\hfill$\square$
+
+\paragraph{An interacting path in every dimension.}
+For $d\ge3$ take $G_d=\{0,1\}^{d-1}\times\{0,1,2\}$ on its box.
+On a nonempty open set of dimension $3\cdot2^{d-1}-1$ in its weight
+simplex, the constrained log-fit has the form
+\[
+    c+u\cdot x-\sum_{j=1}^{d-1}a_j|x_j-x_{j+1}|,\qquad a_j>0 .
+\]
+All $2^{d-1}$ sign patterns occur near an interior point of the diagonal,
+since the $d-1$ differences are linearly independent. They give distinct
+maximal affine regions. The strictly positive pairwise mixed differences
+along the path exclude every nontrivial independent block partition.
+To see the same proof applies, triangulate the two cubes by ordering the
+coordinates, replacing $x_d$ by $2-x_d$ in the upper cube. Use
+$g=-|x_1+x_d-2|$ and the signed upper square for coordinates $1,d$.
+The remaining coordinates may all be fixed at zero. Again $Ah=0$
+and $Ag=-2$. The chamberwise-affine space is spanned by the affine
+functions and the $d-1$ absolute differences: the four-chamber argument
+in (I3), with the other signs fixed, shows that a jump coefficient across
+one wall is unchanged on flipping any other sign. Thus (I4) and the
+covariance argument hold with $\dim U=2d$. This gives the stated
+open set and a strictly improving ordinary tilt there.
+The design remains non-tidy: lift any tight supermodular heights
+witnessing non-tidiness on the three-coordinate subdesign to heights
+independent of the extra binary coordinates. The concave tent on the
+product is the lifted tent, because any barycentric representation on
+the three coordinates can be multiplied by one for the extra
+coordinates, and every full representation projects to the subdesign.

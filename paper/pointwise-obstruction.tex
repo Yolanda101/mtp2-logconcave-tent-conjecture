@@ -1,0 +1,117 @@
+\section{A fixed-height obstruction on every min--max closed simplex}
+\label{sec:pointwise-obstruction}
+
+Let $P\subset\mathbb R^d$ be a full-dimensional min--max closed simplex with vertices $v_0,\ldots,v_d$. Write $\lambda_i$ for its affine barycentric coordinates, choose $z\in\operatorname{int}P$, and set $p_i=\lambda_i(z)$. We consider the class $\mathcal C$ of real-valued concave supermodular functions on $P$ with $h(z)=1$ and $h(v_i)=0$ for every $i$. The normalization represents all fixed heights for which the interior site is strictly above the affine interpolant of its vertex heights, by adding an affine function and multiplying by a positive scalar.
+
+\paragraph{The pointwise infimum.}
+The ordinary concave tent with these heights is
+\[
+ H(x)=\min_{0\le i\le d}\frac{\lambda_i(x)}{p_i}.
+\]
+Indeed the largest possible coefficient of $z$ in a convex representation by the sites is the largest $s$ with $\lambda_i(x)-sp_i\ge0$ for all $i$. Every concave interpolant therefore dominates $H$. For each $i$ define
+\[
+ C_i(x)=\min\left\{\frac{\lambda_i(x)}{p_i},
+                    \frac{1-\lambda_i(x)}{1-p_i}\right\}.
+\]
+This is a concave two-piece interpolant. Its sole possible fold has the normal of the facet $\lambda_i=0$. All facet normals of a full-dimensional min--max closed polytope are bimonotone by the bimonotone halfspace characterization \cite{rstu}. A concave univariate function of a bimonotone linear form is supermodular: in the two-coordinate case, the increment in the coordinate with positive coefficient is nondecreasing as the coordinate with negative coefficient increases. This also holds on restricting to a min--max closed support. Thus each $C_i\in\mathcal C$. On the cone $T_i=\operatorname{conv}(z,\{v_j:j\ne i\})$, one has $\lambda_i(x)\le p_i$ and $C_i(x)=\lambda_i(x)/p_i=H(x)$. Consequently
+\[
+                \inf_{h\in\mathcal C}h(x)=\min_i C_i(x)=H(x)
+                 \qquad(x\in P).
+\]
+
+\paragraph{The pyramid always violates supermodularity in dimension at least three.}
+Set $u_i=\nabla\lambda_i/p_i$. The $u_i$ span $\mathbb R^d$, each is bimonotone, and $\sum_i p_i u_i=0$ with all $p_i>0$. In particular each coordinate occurs with both signs. The cells $T_i,T_j$ share the interior wall spanned by $z$ and the $d-1$ vertices other than $v_i,v_j$. Their shared face has dimension $d-1$, and positive barycentric coefficients in its relative interior give exactly the two active affine pieces. Its normal is $u_i-u_j$. We show that these differences cannot all be bimonotone for $d\ge3$.
+
+Suppose otherwise. A two-element coordinate support among the $u_i$ must meet every other two-element support, as disjoint supports give a difference with four nonzero entries. Any singleton support must belong to every two-element support. For two different two-element supports, their vectors must have identical entries in their common coordinate, since their difference would otherwise have three nonzero entries. A pairwise-intersecting family of distinct two-element sets either has a common element or consists of the three edges of a triangle. Indeed, after two intersecting edges have been chosen, any edge omitting their common element must join their two other vertices. In the triangle case there can be no singleton; comparing across edges fixes the nonzero value in each coordinate, also when a support is repeated. This contradicts occurrence with both signs. In the common-element case at least two different two-element supports are required for the span to have dimension three. Comparison across different supports fixes a single nonzero value at the common element in all their vectors, including repeated supports. A leaf coordinate then always has the opposite sign. Singletons can only occupy the common element, so cannot supply the missing sign at a leaf. If just one distinct two-element support occurs, the span has dimension at most two. Finally, if all supports are singletons, comparison across distinct coordinates forces their signs to agree; repeating a singleton cannot supply both signs. This exhausts the possibilities.
+
+Some shared wall is therefore not bimonotone. The wall criterion \cite[Theorem~5.1]{rstu} implies $H\notin\mathcal C$. The displayed pointwise infimum is never achieved by a single admissible interpolant. In particular, taking the smallest pointwise profile at fixed data heights cannot solve even these simplex problems.
+
+\paragraph{Consequences for an actual MLE.}
+Give $z$ mass $1-\varepsilon$ and $v_i$ mass $\varepsilon p_i$. The empirical mean is $z$. For all sufficiently small $\varepsilon>0$, a constrained maximizer exists and its log-profile is nonaffine. To see strict nonaffinity, let $q$ be the best log-affine density on $P$. Its tilt is independent of $\varepsilon$ and exists by minimizing $\int_P e^{\theta\cdot(x-z)}\,dx$; coercivity follows from a ball about $z$ inside $P$. For any coordinate $j$, tilting $q$ by $\exp(-t|x_j-z_j|)$ and normalizing is feasible for $t\ge0$. The score derivative at zero is
+\[
+  \mathbb E_q|X_j-z_j|-\varepsilon\sum_i p_i|v_{ij}-z_j|,
+\]
+which is positive for sufficiently small $\varepsilon$, as $q$ is positive on the interior. Existence for these finitely supported weights follows by the compactness argument in Section~\ref{sec:localization}, replacing the contracted-volume exponent three by $d$. If the height at $z$ equalled the vertex affine interpolant, the difference would be concave, nonnegative on $P$ and zero at an interior point; it would vanish on $P$. Hence the true fitted interior height is strictly greater than its affine interpolant. A finite tent on just these $d+2$ sites would therefore be an affine function plus a positive multiple of $H$, which is impossible. If a finite fitted tent exists for these data, it must have at least one genuine additional pole. This holds in all dimensions $d\ge3$ and for every interior $z$. Rational $P,z$ and sufficiently small rational $\varepsilon$ give ordinary unweighted samples with repetitions.
+
+\paragraph{A quantitative gap for the tetrahedron of Section~\ref{sec:localization}.}
+Use its vertices $A,B,C,D$ and its specified $z$. Let
+\[
+ w=(z+A+C)/3=(4/15,7/10,11/15),\qquad
+ w_{\sigma,\tau}=w+(\sigma/25)e_1+(\tau/200)e_2,
+ \qquad \sigma,\tau\in\{-1,+1\}.
+\]
+At all four points the minimum defining $H$ is attained among
+$\lambda_B/p_B=10(x_3-x_2)$ and $\lambda_D/p_D=5x_1/4$. Their values are $1/3-\tau/20$ and $1/3+\sigma/20$, respectively. In fact, the other two normalized barycentric coordinates are larger than one throughout the four points. It follows that
+\[
+ H(w_{+,-})+H(w_{-,+})-H(w_{-,-})-H(w_{+,+})=1/10 .
+\]
+For each $h\in\mathcal C$, its supermodularity and $h\ge H$ force $h-H\ge1/20$ at one of $w_{-,-},w_{+,+}$. Choose any $T_i$ containing that point $x_*$. On $T_i$, $h-H$ is nonnegative and concave. Its integral there is at least $(1/20)\operatorname{vol}(T_i)/4$: for $0\le s\le1$, the superlevel set at $s/20$ contains $s x_*+(1-s)T_i$. Integrating the corresponding volumes gives the bound. Here $\operatorname{vol}(P)=1/3$ and $\operatorname{vol}(T_i)=p_i\operatorname{vol}(P)\ge1/30$. Hence, simultaneously for every admissible interpolant,
+\[
+ \int_P(h-H)\,dx\ge\frac1{2400},
+ \qquad \int_P(e^h-e^H)\,dx\ge\frac1{2400}.
+\]
+For fixed-data profiles $a+bh$ with $a$ affine and $b>0$ the exponential integral gap compared with $a+bH$ is at least $b e^{\min_P a}/2400$, by $H\ge0$ and $e^s-1\ge s$ for $s\ge0$. Thus the infeasible envelope can coincide with a feasible two-piece profile at each individual location and remain uniformly separated in integral from every simultaneous interpolant.
+
+\paragraph{A three-plane interpolant that sums of ridges cannot minorize.}
+For the same $P,z$, set $T=\operatorname{conv}\{u_A,u_B,u_C,u_D\}$ in gradient space, where
+\[
+ u_A=(5/2,0,-5),\quad u_B=(0,-10,10),\quad
+ u_C=(-10/3,10/3,0),\quad u_D=(5/4,0,0).
+\]
+This simplex is precisely $\{g:1+g\cdot(v_i-z)\ge0\ \forall i\}$.
+Indeed, its barycentric weights at such a $g$ are $p_i(1+g\cdot(v_i-z))$:
+they sum to one, and their combination of the $u_i$ gives $g$ by affine interpolation in the original simplex. Let
+\[
+ K=T\cap\{g_3=0\}=\operatorname{conv}\{u_C,u_D,q\},
+ \qquad q=(2u_A+u_B)/3=(5/3,-10/3,0).
+\]
+The plane meets the segment $[u_A,u_B]$ at $q$, and contains $u_C,u_D$.
+The three vertices of $K$ are noncollinear and their pairwise differences have only two nonzero coordinates of opposite signs. Define
+\[
+               h_K(x)=1+\min_{g\in K} g\cdot(x-z).
+\]
+Its potential interior walls all have bimonotone normals, so the concave profile is supermodular on the min--max closed simplex. Its value is one at $z$. At every vertex the value is at least zero from $K\subseteq T$, and is at most zero because at least one of $u_C,u_D$ attains zero in the affine expression there. Hence $h_K\in\mathcal C$.
+
+Any $h'\in\mathcal C$ with $h'\le h_K$ must satisfy
+\[
+              K\subseteq\partial^+h'(z)\subseteq T ,
+\]
+where $\partial^+$ denotes the superdifferential. The first inclusion follows because each affine function with slope in $K$ supports $h_K$ from above at $z$ and thus supports $h'$ there; the second follows by testing the four vertices. No centrally symmetric convex set $Z$ can obey these inclusions. In fact, if it contains $u_C$ and $u_D$, reflecting each of them through its center shows that the center has barycentric coordinates at least $1/2$ at both $C$ and $D$ in $T$. The center must be their midpoint. As the $A$ and $B$ coordinates then vanish, central symmetry and $Z\subseteq T$ force $Z\subseteq [u_C,u_D]$, which excludes $q$.
+
+In particular no finite positive sum of univariate concave ridges, even with an arbitrary additive affine term and unrestricted ridge directions, interpolates the heights and lies below $h_K$ everywhere. At the interior point $z$ each finite concave ridge has a segment as its superdifferential, allowing segments of length zero. The superdifferential of a finite sum of such functions is their Minkowski sum by the sum rule at an interior point. That sum is centrally symmetric. This obstruction concerns pointwise minorization. The construction alone does not assert that $h_K$ is an MLE.
+
+\paragraph{Two explicit minimal profiles and an infinite family of minimal choices.}
+Call an interpolant minimal if no distinct closed admissible interpolant lies everywhere below it. We show that $h_K$ is minimal even among profiles with unrestricted dependence on all three coordinates. Write a point of $P$ as $(x,y,s)$. The projection onto the first two coordinates is the triangle with vertices $(0,0),(0,1),(2,2)$. The three affine forms defining $h_K$ are its projected barycentric coordinates $1-y+x/2$, $y-x$, $x/2$ divided by their respective values at $(z_1,z_2)$. Thus $h_K$ is the lift of its ordinary planar tent. In particular it vanishes on the triangular face $x=y$, spanned by $A,B,D$. Any admissible $h'\le h_K$ is nonnegative by concavity at the four vertices, so it vanishes everywhere on that face.
+
+The vertical fiber at $(x,y)$ is $[y,1+x/2]$. Both diagonal bases $(x,x)$ and $(y,y)$ admit this entire interval. For any $s_1<s_2$ in it, supermodularity bounds the increment $h'(x,y,s_2)-h'(x,y,s_1)$ from below by the increment at $(x,x)$ and from above by the increment at $(y,y)$. Both bounds vanish. Hence $h'$ is constant on every vertical fiber. Its projected profile is concave because $P$ is convex and fiber values agree. It has the prescribed heights at the three planar vertices and the projected summit. The minimality of the ordinary projected tent therefore gives $h'\ge h_K$. This proves $h'=h_K$.
+
+A second minimal profile $h_{23}$ is the lift of the planar pyramid in the $(y,s)$ projection. The triangle there has vertices $(0,0),(0,1),(2,2)$ and the interior summit is $(z_2,z_3)$. The projection of $C$ is $(1,1)$, on the diagonal edge, where the height is zero. Its three folds are bimonotone: each passes through the summit and a triangle vertex, and these vertices are coordinatewise comparable to the summit. Thus $h_{23}$ is admissible. If $h'\le h_{23}$, then $h'$ vanishes on $y=s$. The allowed $x$ interval at $(y,s)$ is $[\max(0,2(s-1)),y]$, and is also allowed at both diagonal bases $(y,y)$ and $(s,s)$. The same supermodularity argument sandwiches every $x$ increment between zeros. Projecting then proves $h'=h_{23}$. These two minimal profiles are distinct: $h_{23}$ is constant in $x$, whereas $h_K$ has a nonzero $x$ slope on an open subset.
+
+In fact there are infinitely many minimal profiles for these fixed sites and heights. For each $0<t<1$, let $g_t=(1-t)h_K+t h_{23}$. In the nonempty set of closed admissible interpolants bounded above by $g_t$, minimize $\int_P h$. A minimizer exists. Indeed the functions are bounded between zero and the continuous bounded $g_t$, giving subsequential local uniform convergence on the interior and convergence of the integrals. The radial upper semicontinuous extension to the boundary remains concave and supermodular, as in Section~\ref{sec:localization}. It is still bounded above by $g_t$ and equals zero at the vertices and one at $z$. Such a minimizer is minimal in the full class: a smaller interpolant differing at one interior point has strictly smaller integral by interior continuity. A strict difference at a boundary point also implies an interior difference by radial convergence for closed concave functions. If there were only finitely many minimal interpolants, one would recur for a sequence $t\downarrow0$. It would then be bounded above by $h_K$ and therefore equal $h_K$. But $h_K$ cannot lie below $g_t$ for any $t>0$, since the two distinct minimal profiles are incomparable. This contradiction proves the claim. Multiplicity here concerns the partial order at fixed heights; it gives no claim of infinitely many affine pieces for a likelihood maximizer.
+
+\subsection*{Realization of the three-plane fit on an open set of empirical weights}
+The minimal profile $h_K$ is also the shape of an actual constrained MLE on these five sites for a nonempty open set of weights. The following argument constructs the weights. We do not identify these weights with the specific multiplicities in Section~\ref{sec:localization}.
+
+Use $s$ for the third coordinate, $z=(x_0,y_0,s_0)$, and set
+\[
+  L=(x_0,y_0,y_0),\quad U=(x_0,y_0,1+x_0/2),\quad
+  d_1=(x_0,x_0,s_0),\quad d_2=(y_0,y_0,s_0).
+\]
+The points $d_1,d_2$ lie in the relative interior of the triangular diagonal face $ABD$. The projected planar tent divides its support into three triangles. Over each triangle the fiber endpoints $y$ and $1+x/2$ are affine functions; the lifted cell is therefore the convex hull of the two endpoint lifts of its three vertices. Together their vertices are $A,B,C,D,L,U$. Pull these cells with a common vertex order to get a compatible triangulation. Insert $z$ on $[L,U]$ and insert $d_1,d_2$ on $ABD$ successively by stellar subdivision of the simplex whose relative interior contains the inserted point, subdividing all incident tetrahedra. This preserves compatibility and requires no further vertices. Write $\lambda_v^*$ for its continuous nonnegative nodal hats.
+
+Fix $b>0$ and set $f_\kappa\propto\exp(-\kappa(y-x)+b h_K)$ on $P$, with nodal masses $\eta_v=\int_P f_\kappa\lambda_v^*$. Every nodal mass is positive. As $\kappa\to\infty$, $f_\kappa$ converges weakly to a measure on $ABD$ with positive relative area density. Indeed, for any continuous test $F$, substituting $y=x+t/\kappa$ gives
+\[
+ \kappa\int_P e^{-\kappa(y-x)}F(x,y,s)\,dx\,dy\,ds
+ =\int_0^2\!dx\int_x^{1+x/2}\!ds\int_0^{\kappa(s-x)}
+      e^{-t}F(x,x+t/\kappa,s)\,dt .
+\]
+The limit is $\int_0^2\int_x^{1+x/2}F(x,x,s)\,ds\,dx$ by dominated convergence. Apply this to the hats times $e^{b h_K}$ and to the normalizer. The restrictions of the hats at $d_1,d_2$ have positive integrals on the face, whereas the hats at $L,U$ vanish there. For all sufficiently large finite $\kappa$ we have $\eta_{d_1}>\eta_U$ and $\eta_{d_2}>\eta_L$.
+
+For any finite-score competitor with concave supermodular log-profile $g$, interpolation gives $\int_P f_\kappa g\ge\sum_v\eta_v g(v)$. Supermodularity further yields
+\[
+ g(U)+g(d_1)\ge g(z)+g(x_0,x_0,U_3),\qquad
+ g(L)+g(d_2)\ge g(z)+g(y_0,y_0,L_3).
+\]
+For the first inequality use the incomparable pair $z,(x_0,x_0,U_3)$, with meet $d_1$ and join $U$. For the second use $z,(y_0,y_0,L_3)$, with meet $L$ and join $d_2$. Apply them with masses $\eta_U$ and $\eta_L$, respectively. The residual masses at $d_1,d_2$ and the new diagonal points can be distributed to $A,B,D$ by their barycentric coordinates on $ABD$, decreasing or preserving the sum of $g$ by concavity. This gives a positive empirical law $\mu$ on the original five sites with $\int_P f_\kappa g\ge\int g\,d\mu$. Every step is an equality for $g=\log f_\kappa$: the profile is affine on each tetrahedron, its nonlinear term is independent of $s$, and its restriction to $ABD$ is affine. The relative entropy inequality now proves that $f_\kappa$ is the unique constrained MLE almost everywhere. Its superdifferential at $z$ is a translate of $bK$, a noncentrally symmetric triangle, so this actual fit admits no finite affine-plus-sum representation by univariate concave ridges.
+
+Finally the strict mass inequalities persist for profiles proportional to $\exp(a\cdot(x,y,s)+b' h_K)$ for $(a,b')$ near the chosen parameter and $b'>0$. All transports preserve the means of the four features $(x,y,s,h_K)$. Their values at the five input sites are affinely independent: the first three coordinates span a full-dimensional simplex on the four vertices, and $h_K$ vanishes there and equals one at the additional site. Hence the transported empirical weights are determined uniquely by the four feature means. The derivative of the feature-mean map for the exponential family is its feature covariance, positive definite since $h_K$ is nonaffine and the density is positive on the interior. The inverse function theorem gives an open set of weights in the four-dimensional probability simplex. It contains positive rational weights, which are realized by unweighted observations with repetitions.

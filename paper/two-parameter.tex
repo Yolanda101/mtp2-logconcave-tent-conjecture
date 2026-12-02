@@ -1,0 +1,73 @@
+\section{A second shape parameter and a sharp five-region bound}
+\label{sec:two-parameter}
+Fix $1<s<r$, put $b=1/r$, and take the ordered sites
+\[
+ A=(0,0,0),\quad B=(1,0,0),\quad C=(1,1,0),\quad
+ E=(1,1,b),\quad D=(r,s,1).
+\]
+For $s=1$ these sites give the family of Section~\ref{sec:bipyramid-family}. When $s>1$, all three coordinates increase strictly from $E$ to $D$. The three increasing axis-parallel steps from $A$ to $E$ determine a coordinate frame and its scales. In that frame $D$ has coordinates $(r,s,r)$.
+
+\paragraph{Theorem.}
+For all positive weights at these five sites, the unrestricted MTP$_2$ log-concave MLE has at most five affine regions on its support. For every $1<s<r$ there is a relatively open set of weights, including rational weights, for which the fitted log-density has exactly five regions.
+
+\paragraph{The support and three profiles.}
+Write $P=\operatorname{conv}(A,B,C,E,D)$ and project onto $(y,z)$, using primes for the images. The projected triangle is $A'C'D'$, with $A'=B'$ and $E'$ interior. Its defining inequalities are $z\ge0$, $y\ge sz$ and $y\le 1+(s-1)z$. The exact $x$-fiber over this triangle is
+\[
+ \ell(y,z)\le x\le u(z),\qquad
+ \ell=\max\{y,rz,1+(r-1)(y-1)/(s-1)\},\qquad
+ u=1+(r-1)z .
+\]
+Indeed the three affine functions in the maximum attain it on the projected triangles $A'C'E'$, $A'D'E'$, $C'D'E'$, respectively. This follows by comparing values at their vertices. Over each triangle both fiber endpoints are affine, so the region between them is the convex hull of their lifts at the three corners. The lifts are $A,B$ over $A'$, $C$ over $C'$, $D$ over $D'$ and $E,N$ over $E'$, where
+\[
+ N=(1+(r-1)b,1,b)=(s-1)b B+(1-sb)C+bD .
+\]
+Thus the fiber description gives exactly $P$. Each of its defining inequalities involves one coordinate or two with opposite signs, so $P$ is min--max closed. Feasible densities may be restricted to $P$ and renormalized.
+
+Define on $P$ the three profiles
+\begin{align*}
+ G&=-\bigl(x-(r/s)y\bigr)_+,\\
+ U&=z/b-\frac{(x-1)_+}{(r-1)b},\\
+ L&=\min\left\{\frac{z}{b},\frac{y-sz}{1-sb},
+               \frac{1+(s-1)z-y}{(s-1)b}\right\}.
+\end{align*}
+The function $L$ is the projected triangular tent of height one at $E'$ and zero on the boundary. Its three affine pieces have domains $A'C'E'$, $A'D'E'$, $C'D'E'$ in the order displayed. Their common walls run from $E'$ to $A',C',D'$. Each segment has comparable endpoints, hence its supporting line has a normal with at most one positive and at most one negative entry. All the lifted cells are intersections of bimonotone halfspaces. The same holds for $G$ and $U$ by their respective fold equations. Concavity and the polyhedral wall criterion \cite[Theorem~5.1]{rstu} give supermodularity for all three profiles.
+
+\paragraph{Interpolation for both signs of the circuit.}
+The identity
+\[
+ (1-sb)B+E=(1-b)A+(1-sb)C+bD
+\]
+has positive coefficients and equal sums on the two sides. The five sites affinely span three-space, and this dependence has full support. Thus all four-site subsets are affinely independent, and $P$ is a triangular bipyramid with equator $ACD$ and opposite apices $B,E$. Indeed $BE$ meets the relative interior of $ACD$, so the two tetrahedra over that triangle fill $P$. Define
+\[
+ T=h(E)+(1-sb)h(B)-(1-b)h(A)-(1-sb)h(C)-b h(D)
+\]
+for any feasible log-profile $h$ finite at the data. When $T=0$, the unique affine interpolant is a minorant on $P$ by concavity.
+
+When $T<0$, remove the affine interpolant at $A,C,D,E$ and rescale by a positive constant to give height $-1$ at $B$ and zero at the other sites. Write $J=bD$ and $K=(1,sb,0)$. Concavity gives $h(J)\ge0$, while $C\wedge J=K$ and $C\vee J=E$ give $h(K)\ge0$. The plane $x=(r/s)y$ passes through $A,D$ and separates $B$ from $C,E$. Its only crossing in an edge interior is $K\in BC$, since $BE$ is the sole missing edge of the bipyramid. On the resulting two cells $G$ is affine, matches the data, and is zero at $K$. It is therefore a minorant of $h$.
+
+When $T>0$, remove the affine interpolant at $A,B,C,D$ and divide by $T$. The new heights are one at $E$ and zero at all other sites. The common subdivision for $L,U$ has exactly the five data vertices and $J,N$. To verify this, first lift the three projected triangles. Their only vertices are the endpoint lifts already listed. Cutting further at $x=1$ can create vertices only in crossing edges. Among the old vertices only $A$ has $x<1$, and only $D,N$ have $x>1$. An edge of a lifted triangle is vertical over a corner or belongs to an endpoint graph: over an edge interior the preimage lies between the two affine graphs, and away from those graphs a vertical segment passes through the point. Thus $A$ is adjacent to $D$ along the lower lift of $A'D'$, and it cannot be adjacent to $N$, which belongs only to the upper endpoint graph over $E'$. The unique new crossing is $J\in AD$.
+
+Both $L$ and $U$ take the normalized data heights. At $J,N$, respectively, their pairs $(L,U)$ are $(0,1)$ and $(1,0)$. Let $R=(1-b)B+bD$. Then $R\wedge E=J$ and $R\vee E=N$. Since $h(J),h(N),h(R)\ge0$ by concavity, supermodularity gives
+\[
+ h(J)+h(N)\ge h(E)+h(R)\ge1.
+\]
+One can therefore choose $0\le a\le1$ with $a\le h(J)$ and $1-a\le h(N)$. The profile $(1-a)L+aU$ lies below $h$ at every vertex of its common subdivision and hence on every cell. Restoring the affine parts and scale shows that every competitor admits a finite minorant with the same sample heights in one of the two cones
+\[
+ \mathrm{affine}+\mathbb R_{\ge0}G,\qquad
+ \mathrm{affine}+\mathbb R_{\ge0}L+\mathbb R_{\ge0}U .
+\]
+These two cones attain the unrestricted optimal likelihood. Indeed, normalize a profile in either cone to have maximum zero and let $M$ be minus its lowest data height. Concavity bounds its range on $P$ within $[-M,0]$. Writing $w>0$ for the smallest site mass, the contraction argument of Section~\ref{sec:localization} gives the score bound $-wM+3\log(1+M)+1-\log\operatorname{vol}(P)$. Thus maximizing sequences have bounded heights at all vertices of their fixed subdivisions. On these vertices each cone is polyhedral and hence closed, and the interpolation and integral are continuous in their heights. Subsequence extraction proves attainment. Two of the lifted triangles, those containing $A'$, straddle $x=1$, since they contain both $A$ and $N$. The third is wholly in $x\ge1$, as all its endpoint lifts satisfy that inequality. The positive chamber has at most five full-dimensional cells.
+
+\paragraph{Attaining five regions.}
+Fix $c_L,c_U>0$. Let $q_\theta$ be the density on $P$ with log-profile $\theta\cdot(x,y,z)+c_LL+c_UU$ up to normalization. Write $V=U-L$. It is strictly positive on the relative interior of the exposed edge $AD$, where $L=0$ and $U>0$. On the relative interior of the exposed facet $BCD$ we have $x=u(z)$, so $U=0$ and $L>0$. Tilts toward these faces give opposite signs of $\int Vq_\theta$. For $AD$ the edge concentration argument in Section~\ref{sec:bipyramid-family} applies verbatim to the positive continuous base density $\exp(c_LL+c_UU)$. For the facet, take parallel sections at distances $t$ from it. Their weighted integrals converge as $t\downarrow0$ to the corresponding surface integrals on the facet, by dominated convergence after translation to its plane. Tilting by an exposing normal concentrates the section distance at zero. This yields a strictly negative limiting expectation. Continuity supplies a finite $\theta$ with $\int Vq_\theta=0$.
+
+Triangulate the common subdivision compatibly with its seven vertices, for example by pulling them in a single total order. The integrals of the barycentric hat functions against $q_\theta$ are positive masses $p_v$ at the vertices. Since $V$ has nodal values $1,-1$ at $J,N$ and zero elsewhere, $p_J=p_N=:\eta$. Replace those two masses by $\eta$ at $E$, $(1-b)\eta$ at $B$ and $b\eta$ at $D$. For every feasible $g$,
+\[
+ g(J)+g(N)\ \ge\ g(E)+g(R)\ \ge\ g(E)+(1-b)g(B)+bg(D).
+\]
+The fitted candidate attains equality: $L$ and $U$ vanish on $BD$, and each sums to one at $J,N$. For affine terms equality follows from $J+N=E+R$. Concavity bounds the original barycentric score for $g$ above by $\int g q_\theta$ and gives equality for the candidate. After the mass replacement, Jensen's inequality for $\exp(g)/q_\theta$ gives that $q_\theta$ maximizes normalized likelihood over the full shape class. All five site weights are positive.
+
+The covariance matrix of $(x,y,z,L,U)$ under $q_\theta$ is positive definite. An affine dependence constant on $P$ must have zero coefficient on $U$ by its interior jump across $x=1$ away from the walls of $L$, then zero coefficient on $L$ by any interior wall, and then zero coefficients on $x,y,z$. The exponential-family moment map consequently has invertible derivative. Varying its targets near the attained $(m,t,t)$ with $m\in\mathbb R^3$ and equal last coordinates preserves $c_L,c_U>0$; using the same mass replacement realizes each target. The resulting weights have mean $m$ and mass $t$ at $E$, since affine functions and both $L,U$ attain equality in the replacement. These four statistics determine the weights affinely and bijectively on the total-mass-one hyperplane, by affine independence of $A,B,C,D$. Thus the realized weights contain a relatively open subset of the simplex and include rational weights. On it all five cells have distinct gradients: their $x$ components distinguish the two sides of $x=1$, and within either side the three planar gradients of $L$ are distinct. This proves sharpness, also for data given by integer multiplicities.
+
+\paragraph{An exact nine-node relaxation.}
+Use the sublattice construction of Section~\ref{sec:local-certificate} with the present nodes $A,B,C,D,E,J,K,N,R$. Here $0<sb<1<s$, $0<b<1$ and $1<1+(r-1)b<r$. Checking the coordinate orders gives just three incomparable pairs: $(C,J)$ has meet and join $(K,E)$, $(C,R)$ gives $(K,N)$, and $(E,R)$ gives $(J,N)$. Hence the nine nodes already form a sublattice. For any tight heights on these nodes satisfying their discrete supermodularity inequalities, the ordinary concave tent satisfies all the nodal bounds used in the two interpolation arguments. It therefore has a feasible minorant with the same observed heights. Conversely, restriction of a feasible profile to these nodes bounds the outer integral by the profile integral at the same observed heights. The resulting nine-node outer optimum consequently equals the unrestricted optimum. Every optimizing ordinary tent on these nodes coincides with its feasible minorant, since both are continuous and equality of their integrals precludes strict inequality anywhere on $P$.

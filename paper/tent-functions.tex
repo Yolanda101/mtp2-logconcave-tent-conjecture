@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\title{Finite tents for totally positive log-concave density estimation}
+\author{Research note on Problem 13}
+\date{Third working paper, 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study when the log-concave, multivariate totally positive (MTP$_2$) maximum likelihood estimator has a finite piecewise-affine log-density. On the $d$-dimensional order simplex, for observations at every vertex and one additional site on an edge incident to an end vertex, we obtain a finite representation for all positive sample weights. On the long diagonal edge at most $d+1$ pieces suffice. For a two-parameter family of three-dimensional five-site bipyramids we obtain a sharp bound of five pieces, and a fixed nine-node lattice gives the exact optimal likelihood. A 60-observation sample in a boundary subfamily has a single fold at $x=2y$ and disproves a stronger proposed subdivision rule. We also derive a certificate for finite candidate fits, prove finite interpolation for forest interactions on a box, and identify a homogeneous scaling limit at a heavily weighted interior observation. The finite convex programs for general data bound the optimal likelihood, but the unrestricted finite-representation question remains open.
+\end{abstract}
+
+\section{Which conjecture is at issue?}
+Let $\mu$ assign the distinct sample points $x_i\in\mathbb R^d$ positive weights summing to one. Multiplicities give rational weights. For a log-profile $h$ the score per observation is
+\[
+ \mathcal L_\mu(h)=\sum_i\mu_i h(x_i)-\log\int_{\mathbb R^d} e^{h(x)}\,dx .
+\]
+We use closed log-concave densities, taking $h=-\infty$ off the positive domain. The MTP$_2$ inequality for the density is equivalent, on a min--max closed positive domain, to supermodularity of $h$. Thus $h(u\wedge v)+h(u\vee v)\ge h(u)+h(v)$, where both lattice operations act coordinatewise. The unrestricted question in the abstract of Robeva, Sturmfels, Tran and Uhler \cite{rstu} asks whether the maximizer, whenever it exists, has a version whose log-profile has finitely many affine pieces on its support. The knots may include points outside the sample.
+
+All conjecture numbers below refer to arXiv:1806.10120v3. Its Conjecture~5.5 specifies the permissible cells: take the maximal affine regions of the ordinary log-concave fit, extend their bimonotone facets to hyperplanes, and intersect the support with these hyperplanes when the ordinary subdivision fails the wall criterion. The proposed constrained fit must be affine on every resulting cell. In Conjecture~5.6 we interpret the finite height constraint $S$ in (5.1) as the discrete supermodular inequalities in (3.1) and Definition~3.1, as in the stated convex-program interpretation. The paper also uses $S$ in Section~5.1 for the distinct set of heights whose entire tent is supermodular. Imposing that latter condition would assume feasibility directly.
+
+A bimonotone supporting hyperplane has a normal with at most one positive and at most one negative entry. For a concave polyhedral profile on a convex min--max closed support, the wall criterion of \cite[Theorem~5.1]{rstu} relates supermodularity to the min--max closure of every maximal cell. A configuration is called tidy if every tight vector of discretely supermodular heights generates a supermodular concave tent. Tightness means that the concave tent attains the prescribed heights. The classification of tidy configurations is a separate question (Conjecture~3.5).
+
+\paragraph{Guide to the results.}
+Section~\ref{sec:order-simplex} develops the interval-cover proof for the order simplex. Sections~\ref{sec:bipyramid-solution}--\ref{sec:two-parameter} give the exact bipyramid fits, and Section~\ref{sec:five-points} analyzes the proposed subdivision on the same 60 observations. Section~\ref{sec:forest} treats forest interactions. Sections~\ref{sec:spike-limit} and~\ref{sec:orthants} characterize the limit near a heavily weighted observation and give bounds on the cost of the shape constraint. Sections~\ref{sec:approximation} and~\ref{sec:local-certificate} give likelihood bounds and tests of optimality for a proposed subdivision.
+
+\input{order-simplex}
+\input{bipyramid-solution}
+\input{bipyramid-parameters}
+\input{bipyramid-family}
+\input{two-parameter}
+\input{five-points}
+\input{factorization}
+\input{box}
+\input{rational}
+\input{interaction}
+\input{latent}
+\input{forest}
+\input{localization}
+\input{pointwise-obstruction}
+\input{spike-limit}
+\input{orthant-traces}
+\input{tidy}
+\input{approximation}
+\input{local-certificate}
+
+\section{What remains open}
+The order-simplex proof uses a cover of one interval to control every added vertex. On the two-parameter bipyramid a fixed nine-node lattice suffices for every assignment of positive weights. For an arbitrary sample we do not know whether a finite lattice attaining the exact constrained likelihood exists, or whether some other finite subdivision always carries the optimizer. The feasible log-profiles for an interior peak need not admit a pointwise least interpolant. The scaling limit gives an exact variational problem on two orthants, but convergence to that limit does not decide polyhedrality at any fixed positive sample weight. A counterexample to the unrestricted conjecture would have to exclude every finite subdivision for an actual maximizing density.
+
+\begin{thebibliography}{9}
+\bibitem{rstu} E.~Robeva, B.~Sturmfels, N.~Tran and C.~Uhler.
+Maximum likelihood estimation for totally positive log-concave densities.
+\emph{Scandinavian Journal of Statistics} 48 (2021), 817--844.
+\href{https://doi.org/10.1111/sjos.12462}{doi:10.1111/sjos.12462}.
+\href{https://arxiv.org/abs/1806.10120v3}{arXiv:1806.10120v3}.
+\bibitem{rsu-geometry} E.~Robeva, B.~Sturmfels and C.~Uhler.
+Geometry of log-concave density estimation. \emph{Discrete Comput. Geom.} 61 (2019), 136--160.
+\href{https://arxiv.org/abs/1704.01910}{arXiv:1704.01910}.
+\bibitem{kkrs} K.~Kubjas, O.~Kuznetsova, E.~Robeva, P.~Semnani and L.~Sodomaco.
+Log-concave density estimation in undirected graphical models.
+\emph{Bernoulli} 31 (2025), 2916--2939.
+\href{https://doi.org/10.3150/24-BEJ1831}{doi:10.3150/24-BEJ1831}.
+\end{thebibliography}
+\end{document}

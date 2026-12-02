@@ -1,0 +1,223 @@
+\section{A single weighted bipyramid defeats both finite predictions}
+\label{sec:five-points}
+
+We use the sites of Robeva, Sturmfels, Tran and Uhler (2021,
+Examples 5.3 and 5.7), with different weights. Every site is an extreme
+point. This lets us test the proposed subdivision and finite
+height optimization on the same configuration without introducing
+a convention for retaining interior observations. For (5.1) we
+interpret \(S\) as the discrete supermodular-height constraint of
+Definition~3.1 and program (3.1) of that paper. Section~5.1 also uses
+\(S\) for the smaller set of heights whose entire tent is supermodular.
+Under that latter reading the supermodularity conclusion of
+Conjecture~5.6 holds by definition. The counterexample to the
+geometric statement in Conjecture~5.5 is independent of this notation.
+
+\paragraph{Counterexample.}
+In the order used below the sites and weights are
+\[
+\begin{array}{c|c|c}
+i & p_i & w_i\\ \hline
+1&(0,0,0)&1/3-\varepsilon\\
+2&(6,0,0)&\varepsilon\\
+3&(6,4,0)&1/3-\varepsilon\\
+4&(8,4,2)&1/3-3\varepsilon\\
+5&(6,4,3/2)&4\varepsilon
+\end{array}
+\qquad \varepsilon=1/60.
+\]
+Algorithm~9 returns the single cell \(P=\operatorname{conv}\{p_i\}\).
+The MTP$_2$ log-concave maximum likelihood density cannot be log-affine
+on \(P\). The optimizer of (5.1) of Robeva et al.\ has a log-density
+that fails supermodularity. Both statements also hold for all
+sufficiently small positive \(\varepsilon\). The displayed weights give
+60 equal-weight observations with multiplicities \((19,1,19,17,4)\).
+
+\paragraph{Geometry.}
+Writing \(u=(x,y,z)\), the facets of \(P\) give
+\[
+ 2z\le y,\quad 0\le z,\quad x-z\le6,\quad 4z\le x,\quad
+ 3y\le 2x,\quad y\le4 .
+\]
+Each inequality uses at most one positive and one negative coefficient.
+Thus \(P\) is closed under componentwise minimum and maximum.
+The linear form \(L=2x-3y-2z\) takes the values \((0,12,0,0,-3)\).
+The segment from \(p_2\) to \(p_5\) meets the relative interior of
+\(F=\operatorname{conv}(p_1,p_3,p_4)\) by the identity
+\[
+ (p_2+4p_5)/5=(p_1+p_3+3p_4)/5.
+\]
+Consequently \(P\) is the union of the tetrahedra with common base \(F\)
+and respective apices \(p_2,p_5\). Their volumes are \(8\) and \(2\).
+The sole interior facet of this subdivision is \(F\), whose normal
+\((2,-3,-2)\) has three nonzero entries. It is not bimonotone.
+The function \(h=-|L|\) is the concave tent with its five nodal
+values. On each tetrahedron, interpolation of its four vertex values
+agrees with \(h\), and its concavity gives the opposite envelope bound.
+
+\paragraph{Two score directions.}
+The data mean is independent of \(\varepsilon\):
+\[
+ m=(p_1+p_3+p_4)/3=(14/3,8/3,2/3)\in\operatorname{int}P .
+\]
+The best log-affine density on \(P\) is
+\[
+ q(u)=e^{\theta\cdot(u-m)}/H(\theta),\qquad
+ H(\theta)=\int_P e^{\theta\cdot(u-m)}\,du .
+\]
+Here \(\theta\) minimizes \(H\). The interior condition makes \(H\)
+coercive, and its Hessian is positive definite since \(P\) has interior.
+In particular, \(q\) exists, is unique and is strictly positive on \(P\).
+For any bounded direction \(v\), the derivative of normalized log
+likelihood along \(q e^{s v}/\int_P q e^{s v}\) at \(s=0\) is
+\[
+   \sum_i w_i v(p_i)-\int_P vq .
+\]
+In addition to \(h\), use \(g=-(x-2y)_+\), where \(r_+=\max(r,0)\).
+Its vertex values are \((0,-6,0,0,0)\). The two right derivatives are
+therefore
+\[
+ A-24\varepsilon,\qquad B-6\varepsilon,\qquad
+ A=\int_P |L|q,\qquad B=\int_P(x-2y)_+q .
+\]
+Both integrals are positive because the respective integrands are
+positive in an open subset of \(P\) near \(p_2\).
+Thus both derivatives are strictly positive for all sufficiently
+small \(\varepsilon>0\).
+
+\paragraph{The ordinary subdivision and (5.1).}
+For a height vector \(b\), let \(T_b\) be its concave tent on \(P\).
+The normalized log likelihood as a function of heights is
+\[
+ J(b)=\sum_i w_i b_i-\log\int_P e^{T_b(u)}\,du .
+\]
+All five sites are vertices, so the tent takes the specified heights.
+For fixed \(u\), \(T_b(u)\) is the maximum of
+\(\sum_i\lambda_i b_i\) over all barycentric representations of \(u\).
+It is convex in \(b\), so H\"older's inequality gives concavity of \(J\).
+Modulo affine functions, the height space on five affinely spanning
+sites in three dimensions is one-dimensional. The heights \(h(p_i)\)
+are nonaffine by the displayed affine dependence. Thus every height
+vector can be written uniquely as \(b_i=a(p_i)+s h(p_i)\) for an
+affine \(a\) and \(s\in\mathbb R\).
+
+For \(s>0\) these heights induce the tent \(a+s h\).
+The positive score \(A-24\varepsilon\) gives heights with \(s>0\)
+whose value of \(J\) strictly exceeds the best affine value.
+An ordinary maximum exists since all weights are positive and \(P\)
+is full dimensional. Its \(s\) must be positive. Indeed, an optimizer
+at \(s=0\) is excluded by the strict improvement, and a line segment
+from an optimizer at \(s<0\) to the improving heights would give
+a better value than the affine maximum at its crossing of \(s=0\).
+Consequently every ordinary optimizer induces the two tetrahedra above.
+Algorithm~9 retains no interior hyperplane and returns \(P\) with its
+five vertices.
+
+In the coordinatewise order,
+\(p_1\le p_2\le p_3\le p_5\le p_4\).
+Every discrete supermodularity inequality on these sites is an equality.
+The feasible height set in (5.1) is therefore all of \(\mathbb R^5\).
+Optimizing over the additive normalization constant identifies its
+solutions with the normalized ordinary optimizers just characterized.
+Their common nonbimonotone wall excludes supermodularity by
+Robeva et al., Theorem~5.1. This disproves Conjecture~5.6 with the
+discrete height constraint.
+
+\paragraph{The constrained likelihood.}
+The two regions on which \(g\) is affine are the intersections of \(P\)
+with \(x-2y\ge0\) and \(x-2y\le0\). Both are min--max closed, so \(g\)
+is concave and supermodular on \(P\) by the same wall criterion.
+For \(s>0\), the density proportional to \(q e^{s g}\) on \(P\),
+extended by zero off \(P\), is log-concave and MTP$_2$.
+The strict score \(B-6\varepsilon>0\) shows that its likelihood exceeds
+the best affine likelihood for small positive \(s\). The constrained
+MLE exists for these full-dimensional data: the usual existence
+argument for a full-dimensional empirical hull applies with the closed
+MTP$_2$ restriction (Robeva et al., the proof of Theorem~1.1).
+Its support is \(P\) by their Proposition~2.7. The one-cell prediction
+of their Conjecture~5.5 therefore fails. This argument excludes the
+prescribed subdivision and leaves open whether a different finite
+subdivision carries the constrained MLE.
+
+\paragraph{An elementary bound for very small weights.}
+The facet inequalities give \(\operatorname{dist}(m,\partial P)\ge1/3\)
+and \(\operatorname{diam} P<10\). For \(\theta\ne0\), the ball of radius
+\(1/12\) centered at \(m+\theta/(4\|\theta\|)\) is in \(P\). Throughout
+it, \(\theta\cdot(u-m)\ge\|\theta\|/6\). Its volume is
+\(\pi/1296>1/500\). At the minimizer,
+\[
+ (1/500)e^{\|\theta\|/6}<H(\theta)\le H(0)=10,\qquad
+ \|\theta\|<78\log 2 .
+\]
+The last bound holds also for \(\theta=0\). It gives
+\(q(u)>2^{-780}/10\) throughout \(P\).
+On \(K=p_2+(P-p_2)/4\) one has \(L\ge 33/4>8\) and \(x-2y\ge4\);
+the respective minima on \(P\) are \(-3\) and \(-2\).
+Since \(\operatorname{vol}(K)=10/64\), it follows that
+\(A>8\,2^{-786}\) and \(B>4\,2^{-786}\).
+These bounds already certify both strict scores for
+\(\varepsilon=2^{-800}\).
+
+\paragraph{Certificate for the 60 observations.}
+We bound the tilt at a rational trial point
+\[
+ \theta_0=10^{-8}(-142230372,213345558,56689114).
+\]
+Write \(q_0=e^{\theta_0\cdot(u-m)}/H(\theta_0)\) and define \(A_0,B_0\)
+by replacing \(q\) with \(q_0\) in \(A,B\). The following rational
+bounds are computed below:
+\[
+ 5.59<H(\theta_0)<5.60,\qquad
+ |\partial_iH(\theta_0)|<10^{-7}\quad (1\le i\le3),\qquad
+ A_0>1,\quad B_0>108/1000 .
+\]
+On the ball \(\|\theta'-\theta_0\|\le 1/1000\) one has \(\|\theta'\|<3\).
+For each unit vector \(v\), restrict the Hessian integral to the ball
+\(\|u-m\|\le1/3\) to obtain
+\[
+ v^\top\nabla^2 H(\theta')v
+ \ge e^{-1}\int_{\|s\|\le1/3}(v\cdot s)^2\,ds
+ = e^{-1}\frac{4\pi}{15\cdot3^5}>10^{-3}.
+\]
+On the boundary of the parameter ball, its outward radial derivative
+is at least \(10^{-6}-\sqrt{3}\,10^{-7}>0\). Minimizing on the closed
+ball therefore gives an interior minimizer, necessarily the unique global
+minimizer \(\theta\). Since \(\|u-m\|<10\), both the numerator and the
+normalizer in \(q/q_0\) change by factors between \(e^{-1/100}\) and
+\(e^{1/100}\). Thus \(q/q_0\ge e^{-1/50}>49/50\).
+It follows that \(A>49/50>24/60\) and
+\(B>(49/50)(108/1000)>6/60\), giving the two required strict scores.
+
+\paragraph{Finite arithmetic for the trial tilt.}
+Subdivide \(P\) into the two tetrahedra already specified. On each,
+\(|L|\) is affine. The positive region of \(x-2y\) is the tetrahedron
+\(T_K=\operatorname{conv}(p_1,p_2,p_4,(6,3,0))\) of volume \(6\).
+To integrate an affine function \(v\) on any of these tetrahedra \(T\),
+write \(v_i\) for its vertex values, \(b_i=\theta_0\cdot(p_i-m)\)
+for the four vertex exponents (using the corresponding vertices of
+\(T\)), and \(\lambda_i\) for barycentric coordinates. In the weighted
+integral \(\int_T v e^{\sum b_i\lambda_i}\), replace each
+\(\int_T\lambda_i e^{\sum b_j\lambda_j}\) by
+\[
+ 6\operatorname{vol}(T)\sum_{k=0}^{55}
+ \frac{h_k(b_1,b_2,b_3,b_4,b_i)}{(k+4)!},\qquad
+ \sum_{k\ge0} h_k(c)t^k=\prod_{j}(1-c_jt)^{-1}.
+\]
+This formula follows by integrating the first 56 Taylor terms using
+the simplex moments
+\(\int_T\prod\lambda_j^{r_j}
+ =6\operatorname{vol}(T)\prod r_j!/(3+\sum r_j)!\).
+All vertex exponents have absolute value less than 9. For any \(v\)
+the absolute integral error is at most
+\(\operatorname{vol}(T)\max_i |v_i|\,\delta\), where
+\(\delta=10000\,9^{56}/56!<4\cdot10^{-18}\).
+The strict bounds above can be reproduced by initializing
+\(h_0=1\) and \(h_1=\cdots=h_{55}=0\) for each summand indexed by \(i\).
+For each of its five inputs \(c_j\), in ascending order of \(k=1,\ldots,55\),
+set \(h_k\leftarrow h_k+c_j h_{k-1}\). Evaluate the displayed sum with
+rational arithmetic. For \(H,\nabla H,H A_0\), use respectively
+\(v=1,u-m,|L|\) on both tetrahedra. For \(H B_0\), use \(v=x-2y\) on
+\(T_K\). The total absolute truncation errors are bounded respectively
+by \(10\delta,100\delta\) per component, \(120\delta\), and \(60\delta\).
+The accompanying script \texttt{verification/five\_point\_moments.py}
+checks all the rational bounds with the Python standard library.

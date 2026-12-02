@@ -1,0 +1,90 @@
+\section{Finite convex programs with a certified likelihood gap}
+\label{sec:approximation}
+
+This section approximates the unrestricted optimum for every finite sample with a full-dimensional min--max convex hull. Each program supplies an upper bound. Its fitted tent also yields a feasible lower bound after contraction, averaging, and addition of a concave quadratic. The explicit gap tends to zero. The resulting feasible profile need not itself be polyhedral.
+
+\paragraph{The grid and the program.}
+Write $P=\operatorname{MMconv}(X)$, assume $d\ge2$, and let $w>0$ be the smallest empirical mass of a distinct site. Choose $c,r,D$ such that the closed ball $B(c,r)$ is in $P$ and $P\subseteq B(c,D)$. Restriction of any feasible density of finite score to $P$, followed by normalization, preserves its shape and cannot decrease its score. Thus all integrals below may be taken on $P$.
+
+The following finite initialization allows unobserved vertices of $P$. Put $Y=X\cup\{\bigwedge X,\bigvee X\}$. For every vertex $v$ of $P$ and every $i\ne j$, choose $u^{ij}_v\in\operatorname{conv}(Y)$ with $(u^{ij}_{v,i},u^{ij}_{v,j})=(v_i,v_j)$. Such a lift exists because the two-coordinate projections theorem gives $(v_i,v_j)\in\operatorname{conv}(\pi_{ij}Y)$ \cite[Theorem~2.2 and Algorithm~1]{rstu}. Include the coordinate levels of all these lifts, all sites, and all vertices in the initial coordinate grids. A grid in what follows refines this initialization, with maximum adjacent spacing $\delta$ in any coordinate on the bounding box of $P$. Write $G$ for the product grid intersected with $P$. This finite set is closed under meet and join. Its convex hull is $P$. The initialization can be simplified when all vertices are observed, since the lift bounds below are then unnecessary.
+
+Choose one real height $y_g$ per $g\in G$. Require the restrictions of concavity and supermodularity:
+\[
+ y_g\ge\sum_{v\in G}\lambda_v y_v
+ \quad\text{if }\lambda\ge0,\quad\sum_v\lambda_v=1,\quad\sum_v\lambda_v v=g,
+ \qquad
+ y_g+y_k\le y_{g\wedge k}+y_{g\vee k}.
+\]
+Only the extreme points of each finite-dimensional barycentric polytope are needed in the first group. For $x\in P$ let $h_y(x)$ be the maximum of $\sum_v\lambda_v y_v$ over barycentric representations of $x$ on $G$. This concave tent agrees with $y$ on $G$. Define
+\[
+ U_G=\max_y \left\{\sum_{x_i\in X}w_i y_{x_i}
+                      -\log\int_P e^{h_y}\right\}.
+\]
+At each $x$, $h_y(x)$ is convex as a function of $y$. H\"older's inequality gives convexity of $\log\int_P e^{h_y}$, so maximizing this concave objective under the stated linear inequalities is a finite convex program. If a closed feasible log-profile has finite score, it is finite on all of $P$: its positive domain is convex and closed under meet and join, and the lift construction below explicitly generates the vertices. Its restriction to $G$ satisfies all constraints and its tent lies below the profile. Consequently $U_G$ is an upper bound on the unrestricted optimal score $L^*$. Restricting a finer feasible tent to an older grid and taking its tent likewise proves $U_{G'}\le U_G$ whenever $G\subseteq G'$.
+
+\paragraph{Uniform control of all near-optimal heights.}
+Shift $h_y$ to have maximum zero and write $K=-\min_{X} h_y$. Its maximum is attained at a grid point. Discrete supermodularity and the upper bound zero give
+\[
+ h_y(g\wedge k),\ h_y(g\vee k)\ \ge\ h_y(g)+h_y(k)
+ \qquad(g,k\in G).
+\]
+Each of $\bigwedge X$ and $\bigvee X$ can be generated from at most $d$ sites, one attaining each coordinate extremum. Their heights are therefore at least $-dK$. By concavity the same bound holds at the lifts. Fix a vertex $v$. The grid points $b^i=\bigwedge_{j\ne i}u^{ij}_v$ satisfy $b^i_i=v_i$ and $b^i\le v$. Hence $v=\bigvee_i b^i$. Applying the preceding height inequality to these finite expressions gives $h_y(v)\ge-C_d K$, $C_d=d^2(d-1)$. All intermediate points lie in $G$ by lattice closure. Concavity extends the lower bound to all of $P$.
+
+Contract $P$ about a maximizer of $h_y$ by the factor $(1+C_dK)^{-1}$. The resulting copy of $P$ has $h_y\ge-1$, so
+\[
+ \int_P e^{h_y}\ge |P|e^{-1}(1+C_dK)^{-d}.
+\]
+The empirical term is at most $-wK$. Any objective value at least that of the uniform density therefore satisfies $wK\le1+d\log(1+C_dK)$. Since $\log(1+u)\le\sqrt u$ for $u\ge0$, we may use the common oscillation bound
+\[
+ B=C_d\left(\frac{d\sqrt{C_d}+\sqrt{d^2 C_d+4w}}{2w}\right)^2.
+\]
+If all vertices are observed, $C_d$ may be replaced by one in this bound. Normalized heights at this score level belong to a compact set. The tent is Lipschitz under perturbations in the height sup norm, so its integral is continuous in the heights and the maximum exists.
+
+\paragraph{From the relaxed optimizer to a feasible lower bound.}
+Let $h$ be an optimizing tent with $-B\le h\le0$. Its actual range can replace $B$ in the following estimates. For $0<s\le1/2$ and $\delta\le sr/(4\sqrt d)$, set
+\[
+ T(x)=(1-s)x+s c,\qquad \sigma=sr/(4\sqrt d),\qquad
+ \eta=32d^{3/2}B\delta/(s^3r^3).
+\]
+Let $V$ be uniform on $[-\sigma,\sigma]^d$, and put
+\[
+ Q(x)=-\frac12\sum_{i<j}\big[(x_i-c_i)-(x_j-c_j)\big]^2,\qquad
+ H(x)=\mathbb E h(T(x)+V)+\eta Q(x),\quad x\in P .
+\]
+The domain of $e^H$ is $P$, with density zero outside after normalization. The ball of radius $sr$ centered at $T(x)$ lies in $P$ by convexity, so the average uses only interior values of $h$. Both terms are concave. We verify supermodularity, including on nonrectangular supports.
+
+On the set of points with a ball of radius $sr/2$ in $P$, the tent has Lipschitz constant at most $2B/(sr)$. Indeed every supergradient there has norm at most $2B/(sr)$ by testing the supporting affine bound in the two directions of the supergradient over a segment of length $sr/2$. The set of these centers is convex. Fix distinct $i,j$, and first differentiate the box average with respect to its uncontracted center. The mixed partial is the average, over the other coordinates of $V$, of the four-corner difference of $h$ in coordinates $i,j$, divided by $4\sigma^2$. This formula follows by applying the fundamental theorem of calculus to the two moving interval endpoints; continuity of $h$ suffices. The mixed partial is continuous on a neighborhood of $T(P)$.
+
+Round each of the four corner points to the preceding coordinate grid levels, using the same rounding map for each. The original and rounded points are in $P$ with a ball of radius $sr/2$ around each: the box displacement and the rounding displacement each have Euclidean norm at most $sr/4$. The four rounded points form a grid rectangle, possibly degenerate, whose signed difference is nonnegative by the discrete constraints. The four Lipschitz errors total at most $8B\sqrt d\,\delta/(sr)$. Dividing by $4\sigma^2$ shows that the mixed partial is at least $-\eta$. Composition with $T$ multiplies it by $(1-s)^2$, and $\partial_i\partial_j Q=1$. Thus $H$ has all mixed partials nonnegative on $P$.
+
+For $x,y\in P$, put $z=x\wedge y$, $a=x-z$, $b=y-z$. The nonnegative vectors $a,b$ have disjoint supports. The parallelogram $z+[0,1]a+[0,1]b$ lies in $P$ since its four vertices lie there. Integrating its mixed directional derivative, which is the sum of $a_i b_j\partial_i\partial_jH$ over distinct $i,j$, gives $H(x)+H(y)\le H(z)+H(x\vee y)$. This calculation uses only the continuous mixed partials along disjoint coordinate sets. It also applies to boundary points, since the averaged function is defined on a neighborhood there. Hence $H$ is a feasible log-profile.
+
+Finally $T(x)+V=(1-s)x+s(c+V/s)$ with $c+V/s\in P$. Concavity gives $h(T(x)+V)\ge h(x)-sB$, and $Q\ge -dD^2/2$ on $P$. Jensen's inequality, $Q\le0$, and change of variables at fixed $V$ give
+\[
+ \int_P e^H\le\mathbb E\int_P e^{h(T(x)+V)}\,dx
+    \le(1-s)^{-d}\int_P e^h.
+\]
+Thus the normalized log-score of this particular feasible profile satisfies
+\[
+ 0\le U_G-L^*\le U_G-\mathcal L_\mu(H)
+ \le sB-d\log(1-s)+
+       \frac{16d^{5/2}BD^2\delta}{s^3r^3}.
+ \tag{A1}
+\]
+For fixed data, $s=(\delta/r)^{1/4}$ satisfies the conditions on sufficiently fine grids and gives a gap of order $(\delta/r)^{1/4}$. Nested grid optimal values converge from above; recording the best feasible score so far also gives monotone lower bounds. The gap concerns exact optimal values of the finite programs. A numerical implementation must also bound its optimization and integration errors before reporting a certified total error. The grid bound makes no assertion of finite exactness. Exactness on a particular grid does follow if its optimizing ordinary tent passes the full cell-wall criterion of \cite[Theorem~5.1]{rstu}, since in that event its score $U_G$ is already feasible.
+
+The same certificate controls the estimated density. Suppose $p^*$ is the closed normalized MLE and $p_H=e^H/\int_Pe^H$. Both log-densities are bounded on $P$, since finiteness at the observations propagates to all vertices as above. The normalized geometric interpolation $(p^*)^{1-t}p_H^t$, divided by its integral, is feasible for $0\le t\le1$. The derivative of its empirical log-score at $t=0$ is nonpositive by optimality. Rearrangement gives
+\[
+ \int_P p^*\log\frac{p^*}{p_H}
+ \le L^*-\mathcal L_\mu(H)\le U_G-\mathcal L_\mu(H).
+\]
+In particular the total variation distance is at most the square root of half the final bound in (A1), by Pinsker's inequality.
+
+\paragraph{A sufficient condition for exact finite representation.}
+Consider nested grids with mesh tending to zero. If some sequence of relaxed maximizing tents has at most $N$ maximal full-dimensional affine regions along an infinite subsequence, the unrestricted optimum is attained by a tent with at most $N$ such regions. In particular, any counterexample to finite representation forces unboundedly increasing complexity in these outer maximizers, in the sense that for every fixed $N$ all sufficiently late maximizers have more than $N$ regions.
+
+To see this, write each normalized tent in the subsequence as the minimum of $N$ supporting affine functions on $P$, repeating terms if needed. Every affine function $a\cdot x+b$ in the representation is at least $-B$ on $P$, so on a compact set at distance $\rho>0$ from the boundary it is at least $\rho\|a\|-B$. Select subsequences for each coefficient vector. Each affine function either converges in its coefficients or tends to $+\infty$ uniformly on every interior compact set, the latter also covering bounded slopes with unbounded positive intercepts. At least one finite limit remains since the tents are at most zero. Their minimum defines a continuous concave tent $h_\infty$ on $P$, with at most $N$ pieces, and the relaxed maximizers converge to it locally uniformly in the interior.
+
+The interior of $P$ is a sublattice: if $x,y$ are interior, their sufficiently small simultaneous translates also belong to $P$, hence so do the same translates of $x\wedge y,x\vee y$. Approximating interior $x,y$ by grid points proves the four-point inequality for $h_\infty$ there by local uniform convergence. Contracting boundary points toward $c$ commutes with meet and join; continuity extends the inequality to all of $P$. For any observed boundary point $x$, concavity gives $h(Tx)\ge(1-s)h(x)-sB$ for each relaxed tent. Taking the upper limit in the relaxed heights, then sending $s\downarrow0$, shows $h_\infty(x)\ge\limsup h(x)$. The integrals converge by bounded convergence, since the boundary of $P$ has zero Lebesgue measure. Thus $\mathcal L_\mu(h_\infty)\ge\lim U_G=L^*$, and feasibility yields equality.
+
+Even without a uniform bound on the number of regions, the repaired profile $H$ is piecewise polynomial of degree at most $d+1$ on a finite polyhedral subdivision of $P$. Indeed, extend $h$ to the minimum of its finitely many affine hyperplanes on all of $\mathbb R^d$. Only values inside $P$ enter the box average at $T(P)$. Integrating any finite piecewise polynomial over a translating interval parallel to one axis yields another finite piecewise polynomial of degree at most one higher. On each line the breakpoints occur at intersections with the finitely many face hyperplanes. For hyperplanes not parallel to this axis these locations are affine functions of the other coordinates; partition by their relative orders and by the two interval endpoints. Hyperplanes parallel to the axis merely partition the base. On each such polyhedral cell, ordinary polynomial antiderivatives evaluated at affine bounds give the assertion; continuity fixes boundary values. Applying the argument in each coordinate, adding $Q$, and composing with the contraction proves the degree bound. This supplies a finite representation for the approximants while leaving exact affine representability of the unrestricted optimum unsettled.

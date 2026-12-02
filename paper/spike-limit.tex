@@ -1,0 +1,251 @@
+\section{The scaling limit at a heavily weighted interior observation}
+\label{sec:spike-limit}
+
+Let $P\subset\mathbb R^d$ be a full-dimensional min--max closed simplex,
+let $z$ be an interior point, and translate $z$ to the origin. Write
+$D=P-z$, let $v_0,\ldots,v_d$ be its translated vertices and let
+$p_i>0$ be the barycentric weights of the origin. Give the origin empirical
+mass $1-\varepsilon$ and vertex $v_i$ mass $\varepsilon p_i$, where
+$0<\varepsilon<1$. Let $h_\varepsilon$ be a maximizing concave
+supermodular log-profile on $D$, shifted so that $h_\varepsilon(0)=0$,
+and write $\widehat L_\varepsilon$ for its normalized log-likelihood per
+observation. The compactness argument of Section~\ref{sec:localization}
+gives attainment in every dimension, with contraction volume proportional
+to the $d$th power of the contraction factor.
+
+Let $\mathcal G$ consist of all finite concave supermodular positively
+one-homogeneous $g$ on $\mathbb R^d$ with $g(y)<0$ for $y\ne0$.
+Such a function is continuous and has integrable exponential, by compactness
+of the unit sphere. Define
+\[
+ J(g)=\sum_{i=0}^d p_i g(v_i)-\log\int_{\mathbb R^d}e^{g(y)}\,dy .
+\]
+The class is nonempty since $-\|y\|_1\in\mathcal G$.
+
+\paragraph{Scaling theorem.}
+There is a unique maximizer $g_*$ of $J$ over $\mathcal G$. As
+$\varepsilon\downarrow0$ one has
+\begin{align*}
+ h_\varepsilon(\varepsilon\,\cdot)&\longrightarrow g_*
+         &&\text{locally uniformly on }\mathbb R^d,\\
+ \varepsilon h_\varepsilon(v_i)&\longrightarrow g_*(v_i)
+         &&(0\le i\le d),\\
+ \widehat L_\varepsilon-d\log(1/\varepsilon)&\longrightarrow J(g_*),
+ & -\sum_i p_i g_*(v_i)&=d .
+\end{align*}
+If $X_\varepsilon$ has the fitted density on $D$, the law of
+$X_\varepsilon/\varepsilon$ converges in total variation to the density
+$e^{g_*}/\int e^{g_*}$. In particular the fitted height at the origin
+exceeds its vertex affine interpolant there by $(d+o(1))/\varepsilon$.
+The conclusions also hold in the ordinary log-concave model, with
+supermodularity omitted from the definition of $\mathcal G$.
+
+\paragraph{Uniform bounds at the fitted spatial scale.}
+Put $M_\varepsilon=\max_D h_\varepsilon$,
+$a_{i,\varepsilon}=\varepsilon h_\varepsilon(v_i)$, and
+$\beta_\varepsilon=-\sum_i p_i a_{i,\varepsilon}$. Both
+$M_\varepsilon$ and $\beta_\varepsilon$ are nonnegative by normalization
+and concavity. The finite vertex heights and concavity bound
+$h_\varepsilon$ from below, and upper semicontinuity bounds it from above.
+Varying the profile to $s h_\varepsilon$ about $s=1$ therefore yields
+$\mathbb E h_\varepsilon(X_\varepsilon)=-\beta_\varepsilon$.
+For $s\ge1$ contract $D$ about a maximizer by $1/s$. Concavity and change
+of variables give
+\[
+ \int_D e^{s(h_\varepsilon-M_\varepsilon)}
+ \ \ge\ s^{-d}\int_D e^{h_\varepsilon-M_\varepsilon}.
+\]
+The logarithms agree at $s=1$. Comparing right derivatives gives
+$M_\varepsilon+\beta_\varepsilon\le d$.
+Consequently $a_{i,\varepsilon}\le d\varepsilon$, and
+$a_{i,\varepsilon}\ge[-d-(1-p_i)d\varepsilon]/p_i$.
+The direction $-|x_j|$ is concave and modular, so adding a nonnegative
+multiple preserves feasibility. The right derivative of the likelihood
+in that direction is nonpositive, which yields
+\[
+ \mathbb E|X_{\varepsilon,j}|\le\varepsilon\Delta_j,\qquad
+ \Delta_j=\sum_i p_i |v_{ij}| .
+ \tag{S1}
+\]
+Thus $X_\varepsilon/\varepsilon$ has uniformly bounded first absolute
+moments in every coordinate.
+
+\paragraph{Compactness and the homogeneous limit.}
+Write $g_\varepsilon(y)=h_\varepsilon(\varepsilon y)$ on
+$D/\varepsilon$ and extend its exponential by zero elsewhere.
+On every fixed ball, $g_\varepsilon\le d$ and there is also a uniform
+lower bound for small $\varepsilon$. Indeed choose $t>0$ with that ball
+in $tD$. Write each point as $y=t\sum_i\lambda_i v_i$ with convex
+weights. For $\varepsilon t\le1$, concavity gives
+$g_\varepsilon(y)\ge t\sum_i\lambda_i a_{i,\varepsilon}$.
+Applying these bounds on a larger ball gives a uniform Lipschitz bound
+on the smaller ball. The integrals $I_\varepsilon=\int e^{g_\varepsilon}$
+are bounded below by a positive constant using a fixed ball. By (S1)
+a sufficiently large fixed ball contains at least half the normalized
+mass, so $I_\varepsilon$ is bounded above by twice the volume of that
+ball times $e^d$. Markov's inequality in (S1) then bounds the unnormalized
+mass outside a ball of radius $R$ by a constant times $1/R$.
+
+Along a subsequence of any sequence $\varepsilon\downarrow0$, all
+$a_{i,\varepsilon}$ thus converge to finite $a_i$, and $g_\varepsilon$
+converges locally uniformly to a finite concave supermodular $g$ with
+$g(0)=0$. Every fixed lattice quadruple is eventually inside
+$D/\varepsilon$. The tail bound gives $I_\varepsilon\to\int e^g\in
+(0,\infty)$ and convergence of the normalized densities in $L^1$.
+For $t>0$, $g(ty)/t$ is nonincreasing in $t$. Its limit
+$g_\infty(y)$ as $t\to\infty$ is finite: concavity on the segment
+from $0$ to $v_i/\varepsilon$ gives $g(tv_i)\ge t a_i$ for all $t$,
+and every $y$ lies in a positive multiple of $D$. The limit function is
+concave, supermodular and positively one-homogeneous, and satisfies
+$g_\infty\le g$ and $g_\infty(v_i)\ge a_i$. Its exponential is
+integrable because $e^{g_\infty}\le e^g$. If $g_\infty(u)\ge0$
+for some $u\ne0$, superadditivity gives
+$g_\infty(y+tu)\ge g_\infty(y)$ for every $t\ge0$. Disjoint translates
+of a fixed ball would then contradict integrability. Thus
+$g_\infty\in\mathcal G$.
+
+For each $\phi\in\mathcal G$, the competitor $x\mapsto\phi(x/\varepsilon)$
+on $D$ gives
+\[
+ \widehat L_\varepsilon-d\log(1/\varepsilon)
+ \ \ge\ \sum_i p_i\phi(v_i)-\log\int_{D/\varepsilon} e^\phi
+ \ \longrightarrow J(\phi).
+\]
+The fitted score on the left equals
+$\sum_i p_i a_{i,\varepsilon}-\log I_\varepsilon$. Passing along our
+subsequence gives
+\[
+ \sup_{\phi\in\mathcal G}J(\phi)
+ \ \le\ \sum_i p_i a_i-\log\int e^g
+ \ \le\ J(g_\infty)\ \le\ \sup_{\phi\in\mathcal G}J(\phi).
+\]
+Equality forces $a_i=g_\infty(v_i)$ at each vertex and $g=g_\infty$
+everywhere, by positivity of all $p_i$ and continuity. The class is
+convex, and H\"older's inequality gives strict concavity of $J$ there:
+equality requires a constant difference between profiles, and each
+vanishes at zero. Thus all subsequences have the same limiting maximizer
+$g_*$. Finally $J(sg_*)=s\sum_i p_i g_*(v_i)+d\log s-\log\int e^{g_*}$
+for $s>0$. Its derivative at one gives the stated normalization.
+The same proof applies when one drops supermodularity throughout.
+
+\paragraph{The ordinary fit and a strictly positive loss from total positivity.}
+For any admissible homogeneous $g$ in either model, let $C_g=\{y:g(y)\ge-1\}$,
+a convex body containing the origin in its interior. Its gauge is $-g$,
+and integrating the volumes of its dilates gives
+$\int e^g=d!\operatorname{vol}(C_g)$. Put $\alpha_i=-g(v_i)>0$ and
+$m=\sum_i p_i\alpha_i$. The body $C_g$ contains
+$C_\alpha=\operatorname{conv}\{v_i/\alpha_i:0\le i\le d\}$, which
+also contains the origin in its interior. Decomposing $C_\alpha$ into
+pyramids with apex at zero yields
+\[
+ \operatorname{vol}(C_\alpha)=\operatorname{vol}(D)
+       \sum_i\frac{p_i}{\prod_{j\ne i}\alpha_j}
+   =\operatorname{vol}(D)\frac{m}{\prod_j\alpha_j}.
+\]
+Indeed the corresponding unscaled pyramid opposite $v_i$ occupies
+fraction $p_i$ of $D$. The arithmetic--geometric mean inequality gives
+$\prod_i\alpha_i\le[m/(d+1)]^{d+1}/\prod_i p_i$.
+The ordinary optimum attains both bounds, and maximizing
+$d\log m-m$ gives $m=d$. Hence its unit body and profile are
+\[
+ C_\circ=\operatorname{conv}\{(d+1)p_i v_i/d:0\le i\le d\},\qquad
+ g_\circ=-\gamma_{C_\circ},
+\]
+where $\gamma$ denotes the Minkowski gauge. The vertex rays are distinct
+extreme rays of each adjacent simplicial cone, so
+$-g_\circ(v_i)=d/((d+1)p_i)$, as required by equality.
+
+Suppose $d\ge3$. On $D$, the function $g_\circ$ is affine on each
+pyramid spanned by zero and an opposite facet: rescaling the individual
+vertex rays preserves the cones. Subtract the affine interpolant of
+$g_\circ$ at the vertices and divide by $d$. The result is exactly the
+ordinary pyramid of Section~\ref{sec:pointwise-obstruction}, which is
+not supermodular. Uniqueness of the ordinary optimum and attainment of
+the constrained optimum give a strictly positive limiting difference
+between the two per-observation log-likelihoods,
+\[
+ J(g_\circ)-J(g_*)=
+ \log\frac{\operatorname{vol}(C_{g_*})}{\operatorname{vol}(C_\circ)}>0 .
+ \tag{S2}
+\]
+
+\paragraph{Explicit bounds for the five sites of Section~\ref{sec:localization}.}
+Here $d=3$, $\min_i p_i=1/10$, and $3!\operatorname{vol}(C_\circ)=256/5625$.
+For the optimal $g_*$ write $\alpha_i=-g_*(v_i)$. Then
+$\sum_i p_i\alpha_i=3$, so $\max_i\alpha_i\le30$.
+Set $\widetilde g=-\gamma_{C_\alpha}$. This ordinary homogeneous
+interpolant has the same vertex values and $\widetilde g\le g_*$
+everywhere. On $D$ write
+$g_*=a+3h$ and $\widetilde g=a+3H$, where $a$ is the common vertex
+affine interpolant and $H$ is the ordinary normalized pyramid.
+Then $h$ is a feasible normalized fixed-height interpolant,
+$\min_D a\ge-30$ and $H\ge0$. Section~\ref{sec:pointwise-obstruction}
+gives $\int_D(h-H)\ge1/2400$. For every $r>0$, homogeneity yields
+\[
+ \int_{rD}(e^{g_*}-e^{\widetilde g})
+ =r^3\int_D(e^{r g_*}-e^{r\widetilde g})
+ \ \ge\ \frac{3r^4e^{-30r}}{2400}.
+\]
+Since $\widetilde g$ and $g_\circ$ have the same mean vertex value
+$-3$, ordinary optimality gives $\int e^{\widetilde g}\ge\int e^{g_\circ}$.
+Taking $r=2/15$ in the preceding bound and dividing by
+$\int e^{g_\circ}=256/5625$ gives the lower bound below.
+For the upper bound use $g(y)=-\sum_j|y_j|/\Delta_j$, where (S1) gives
+$(\Delta_1,\Delta_2,\Delta_3)=(24/25,18/25,16/25)$. This profile
+also has mean vertex value $-3$, and its integral is $8\prod_j\Delta_j$.
+Thus
+\[
+ \log\!\left(1+\frac{e^{-4}}{115200}\right)
+ \ \le\ J(g_\circ)-J(g_*)\ \le\ \log\!\left(\frac{1944}{25}\right).
+ \tag{S3}
+\]
+These are bounds on the limit as the interior mass tends to one.
+The scaling theorem characterizes the limiting fit variationally.
+It leaves the number of affine regions at a fixed positive
+$\varepsilon$, including $10^{-6}$, undetermined.
+
+\paragraph{A certified likelihood loss for the ten-million-observation sample.}
+Write $\widehat L_\varepsilon^{\rm ord}$ for the ordinary maximum.
+At $\varepsilon=10^{-6}$ we show directly that
+\[
+ \widehat L_\varepsilon^{\rm ord}-\widehat L_\varepsilon>10^{-13}
+ \qquad\text{per observation}.
+ \tag{S4}
+\]
+Use the separable competitor from (S3), contracted by $\varepsilon$.
+It gives $I_\varepsilon\le e^{3-\beta_\varepsilon}8\prod_j\Delta_j<108$
+because $8\prod_j\Delta_j<4$ and $e<3$.
+The bounds on $a_{i,\varepsilon}$ improve to
+$a_{i,\varepsilon}\ge-(\beta_\varepsilon+3\varepsilon)/p_i$
+by the identity defining $\beta_\varepsilon$ and the upper bounds on
+the other $a_{j,\varepsilon}$. If $\beta_\varepsilon\le1/100$, the
+lower bound on $g_\varepsilon$ on $24D$ established above would give
+$g_\varepsilon\ge-24(1/100+3\varepsilon)/(1/10)>-3$ there.
+This implies $I_\varepsilon>24^3/(3e^3)>108$, a contradiction. We
+therefore have $\beta_\varepsilon>1/100$, and
+$\min_i a_{i,\varepsilon}>-31$ since $\beta_\varepsilon\le3$.
+
+Let $a$ interpolate the fitted vertex heights affinely and put
+$b=\beta_\varepsilon/\varepsilon$, so that $h_\varepsilon=a+bk$ for a
+normalized feasible fixed-height interpolant $k$. The ordinary tent
+through the same heights is $\widetilde h=a+bH$. It is linear along
+rays from zero on $D$, since $\widetilde h(0)=0$. Write
+$\widetilde g_\varepsilon(y)=\widetilde h(\varepsilon y)$ on
+$D/\varepsilon$, extending its exponential by zero elsewhere.
+For $r=1/8$, we have $h_\varepsilon(\varepsilon r y)\ge
+\varepsilon r h_\varepsilon(y)$ and $\widetilde h(\varepsilon r y)=
+\varepsilon r\widetilde h(y)$ on $D$. Using $\int_D(k-H)\ge1/2400$,
+$\widetilde h\ge\min_i h_\varepsilon(v_i)$, and
+$e^s-1\ge s$ for $s\ge0$ gives
+\[
+ \delta:= I_\varepsilon-\int e^{\widetilde g_\varepsilon}
+ \ \ge\ \int_{rD}(e^{g_\varepsilon}-e^{\widetilde g_\varepsilon})
+ \ \ge\ \frac{\beta_\varepsilon r^4}{2400}
+              \exp\!\big(r\min_i a_{i,\varepsilon}\big).
+\]
+The ordinary competitor preserves all observed heights. Its likelihood
+advantage is $-\log(1-\delta/I_\varepsilon)\ge\delta/I_\varepsilon$.
+The bounds just obtained give
+$\delta/I_\varepsilon>
+(100\cdot8^4\cdot2400\cdot81\cdot108)^{-1}>10^{-13}$, using
+$e^4<81$. This proves (S4) for the stated sample size.

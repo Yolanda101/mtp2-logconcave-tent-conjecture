@@ -1,0 +1,96 @@
+\section{One diagonal observation on an order simplex}
+\label{sec:order-simplex}
+In any dimension $d\ge2$ let
+\[
+ P_d=\{1\ge x_1\ge\cdots\ge x_d\ge0\},\qquad
+ v_i=(1^i,0^{d-i}),\quad 0\le i\le d.
+\]
+The exponents in a displayed point denote repetitions. In addition to
+all $v_i$, observe $z=t\mathbf 1$ with $0<t<1$. This point belongs to
+the edge $v_0v_d$. The support is a full-dimensional convex sublattice.
+For \emph{every} assignment of positive weights to these $d+2$ sites,
+the fitted log-density on $P_d$ is of the form
+\[
+             a(x)+\sum_{j=1}^d b_j C_t(x_j),\qquad
+ C_t(u)=\min\{u/t,(1-u)/(1-t)\},\quad b_j\ge0,                 \tag{O1}
+\]
+where $a$ is affine. Its number of maximal full-dimensional affine
+regions is at most $d+1$. This is an all-weights conclusion on a
+nonproduct support. A fixed-height ordinary tent here can violate
+supermodularity even though it has only one interior wall.
+
+\paragraph{Interpolation and interval covers.}
+For a feasible log-profile subtract the affine interpolant of its
+heights at the vertices. The resulting function $h$ is nonnegative by concavity; if $h(z)=0$, zero itself is a feasible minorant with the same data heights.
+Otherwise divide by $h(z)$ so $h(z)=1$. For $0\le i\le j\le d$ put
+\[
+      x_{ij}=(1^i,t^{j-i},0^{d-j}),\qquad H_{ij}=h(x_{ij}).
+\]
+Thus $H_{ii}=0$, $H_{0d}=1$. For $i\le k\le j\le l$, the points
+$x_{ij}$ and $x_{kl}$ are the meet and join of $x_{il}$ and $x_{kj}$,
+respectively. Supermodularity gives
+\[
+                H_{ij}+H_{kl}\ge H_{il}+H_{kj}\ge H_{il}.       \tag{O2}
+\]
+Regard $H_{ij}$ as the cost of the integer interval $(i,j]$.
+Any cover of $\{1,\ldots,d\}$ costs at least one. Remove contained
+intervals, which have nonnegative cost, and merge overlapping or
+touching intervals by (O2). Since the initial cover has no gaps,
+this yields $(0,d]$ at cost at most the initial sum.
+
+For each $j$ let $W_j$ be the minimum cost of covering the prefix
+$\{1,\ldots,j\}$, allowing intervals to extend beyond $j$.
+Then $W_0=0$, $W_d=1$ and $W_j$ is nondecreasing. Adding $(i,j]$
+to a minimizing cover for the prefix ending at $i$ gives
+$W_j-W_i\le H_{ij}$. Set $w_j=W_j-W_{j-1}$. These weights are
+nonnegative, sum to one, and
+\[
+            \sum_{k=i+1}^j w_k\le H_{ij}\quad (0\le i\le j\le d).
+\]
+The function $F=\sum_k w_k C_t(x_k)$ agrees with the data heights
+and satisfies $F(x_{ij})\le h(x_{ij})$ at every displayed point.
+Cut $P_d$ into $d+1$ sectors according to the number of coordinates
+above $t$, allowing equality on the boundaries. The sector with cut
+index $s$ is a product of two order simplices on $[t,1]$ and $[0,t]$.
+Its vertices are exactly $x_{ij}$ with $i\le s\le j$. On each sector
+$F$ is affine, hence lies below $h$ by concavity. It is concave and
+modular, and density zero off $P_d$ preserves MTP$_2$. This proves
+the pointwise replacement. Restoring the normalization gives (O1).
+Restricting to $P_d$ and normalizing can only increase the score.
+Existence for positive vertex masses follows by the compact-hull
+argument of Section~\ref{sec:localization}, with dimension $d$.
+Strict H\"older inequality gives uniqueness up to null sets.
+
+With normalized heights zero at the vertices and one at $z$, the
+ordinary tent is $\min\{(1-x_1)/(1-t),x_d/t\}$, by barycentric
+coordinates on the simplex. Its interior wall normal has positive
+entries in coordinates $1$ and $d$, so the wall is not bimonotone.
+In particular the feasible replacement has to address a genuine
+shape constraint.
+
+\paragraph{Edges incident to an endpoint.}
+The same conclusion holds with at most $k+1$ regions if the extra site lies
+on $v_0v_k$ or $v_{d-k}v_d$, for $1\le k\le d$. For $k<d$ consider
+$z=(t^k,0^{d-k})$ and use the same normalization. Write $q=x_{k+1}$,
+$M=1-q$, and $u_j=(x_j-q)/M$ for $1\le j\le k$ when $M>0$. With
+$x_{d+1}=0$ we have the convex decomposition
+\[
+ x=M(u,0^{d-k})+\sum_{i=k+1}^d(x_i-x_{i+1})v_i.
+\]
+The restriction of $h$ to the first $k$-coordinate face satisfies the
+hypotheses of the preceding interval-cover argument (for $k=1$ this
+is ordinary chord interpolation). By concavity and the zero vertex
+heights, the following function lies below $h$ and matches the data:
+\[
+ M\sum_{j=1}^k w_j C_t(u_j)
+ =\sum_{j=1}^k w_j
+       \min\left\{\frac{x_j-q}{t},\frac{1-x_j}{1-t}\right\}.
+\]
+At $M=0$ use the right side, which vanishes. Each summand is the
+minimum of two affine functions and is supermodular: as $q$ increases
+the switch point $t+(1-t)q$ moves to the right, so the slope in $x_j$
+increases wherever it changes. All other cross differences vanish.
+There are at most $k+1$ affine regions because the $x_j$ are ordered and
+the switch point is common. The map $x\mapsto(1-x_d,\ldots,1-x_1)$
+preserves concavity, exchanges meet and join, and carries this result
+to the indicated edges incident to $v_d$.

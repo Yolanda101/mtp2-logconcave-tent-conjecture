@@ -1,0 +1,196 @@
+\section{Certifying a proposed finite fit}
+\label{sec:local-certificate}
+
+Fix a full-dimensional support $P=\operatorname{MMconv}(X)$ and a feasible
+finite piecewise-affine log-profile $h$ on $P$. Write $q=e^h/\int_P e^h$ and
+let $\mathcal D$ be its maximal full-dimensional affine cells. Choose a finite
+sublattice $G\subset P$ containing the sample and every cell vertex.
+The closure of these finitely many points under meet and join is finite,
+since no new coordinate levels occur. Denote the empirical mass vector on
+$G$ by $w$, the restriction of $h$ by $a$, and the ordinary concave tent over
+heights $y$ on $G$ by $T_y$. Then $T_a=h$ by concavity and affine
+interpolation on each cell.
+
+Write the finite nodal inequalities of Section~\ref{sec:approximation} as
+$A_j y\ge0$, using a row $A_j$ for each extreme barycentric comparison and
+each lattice comparison. Let $J=\{j:A_j a=0\}$. Let $\mathcal T_h$ consist
+of all triangulations of $P$ with vertices in $G$ refining $\mathcal D$.
+A triangulation may omit points of $G$. Write $\lambda_v^\tau$ for the
+continuous piecewise-affine nodal basis on triangulation $\tau$, using the zero
+function for omitted nodes. Define the mass vector
+\[
+ s_v^\tau=\int_P q(x)\lambda_v^\tau(x)\,dx,\qquad v\in G.
+\]
+
+\paragraph{Finite certificate.}
+The candidate maximizes the outer program on $G$ if and only if there are
+$p_\tau\ge0$ summing to one and $\gamma_j\ge0$ such that
+\begin{equation}
+ w=\sum_{\tau\in\mathcal T_h}p_\tau s^\tau
+       -\sum_{j\in J}\gamma_j A_j^{\mathsf T}.
+ \label{eq:finite-dual-cert}
+\end{equation}
+Consequently any such certificate proves unrestricted optimality of $h$.
+If every $G\cap D$, $D\in\mathcal D$, is MTP$_2$-tidy, the certificate is
+also necessary for unrestricted optimality. This hypothesis concerns each
+cell separately, and requires no global tidiness of $G$.
+
+\emph{Proof.}
+For any triangulation $\tau$ with vertices in $G$ put
+$I_\tau y=\sum_v y_v\lambda_v^\tau$.
+This interpolant lies below $T_y$. Triangulating the affine cells of $T_y$
+consistently, for example by pulling their vertices in one fixed order, gives
+an interpolant equal to $T_y$. Indeed all its cell vertices are upper-hull
+nodes. Thus $F(y)=\log\int_P e^{T_y}$ is the maximum of the finitely many
+smooth convex functions $F_\tau(y)=\log\int_P e^{I_\tau y}$. At $a$, equality
+in this maximum is equivalent to $I_\tau a=h$ everywhere, by continuity
+and positivity of the exponential. This is exactly $\tau\in\mathcal T_h$.
+The corresponding gradients are the vectors $s^\tau$. The subdifferential
+of a finite maximum of smooth convex functions is the convex hull of the
+active gradients. This recovers the triangulation description underlying
+the ordinary log-concave weight cones of \cite[Theorem~3.7]{rsu-geometry}.
+Adding the normal cone of the polyhedron $A_j y\ge0$, generated at $a$ by
+$-A_j^{\mathsf T}$ for $j\in J$, gives \eqref{eq:finite-dual-cert}.
+The first-order condition is necessary and sufficient because $F$ is
+convex and finite everywhere. Every unrestricted feasible competitor of
+finite score restricts to feasible nodal heights and lies above their tent
+on $P$, as in Section~\ref{sec:approximation}. This proves sufficiency for
+the unrestricted problem.
+
+For the converse under local tidiness, fix any nodal direction $b$ with
+$A_j b\ge0$ for $j\in J$. For all sufficiently small $t>0$, $a+tb$ satisfies
+all the inequalities. On each $D$, $h$ is affine, so every barycentric
+comparison on $G\cap D$ is an equality at $a$, and so is every lattice
+comparison between points there. Here $G\cap D$ is a sublattice by the
+wall criterion for $h$ \cite[Theorem~5.1]{rstu}. Consequently $b$ restricted
+to $G\cap D$ is tight and discretely supermodular. Its local tent $B_D$ is
+supermodular by the hypothesis, and its cells have bimonotone facets.
+
+For small $t>0$, every triangulation attaining $F(a+tb)$ also attains
+$F(a)$, by finiteness and continuity. It therefore refines $\mathcal D$.
+For $x\in D$, a simplex in that triangulation contained in $D$ realizes
+the tent at $x$, while every representation of $x$ using $G\cap D$ is
+allowed in the global tent. These two bounds give
+$T_{a+tb}(x)=h(x)+t B_D(x)$. Every actual interior facet of this global
+concave tent is contained in the hyperplane of an old facet or of a local
+new facet since its relative interior has a relatively open piece in the
+boundary of one of the finitely many refined cells. All those hyperplanes
+are bimonotone, as are the boundary facets of $P$. Applying the wall
+criterion again proves feasibility of $T_{a+tb}$.
+Since its empirical heights are $a+tb$ on $G$, unrestricted optimality
+forces the outer directional derivative of $w\cdot y-F(y)$ to be
+nonpositive in every feasible direction. Concavity proves outer
+optimality and hence \eqref{eq:finite-dual-cert}. \hfill$\square$
+
+\paragraph{An exact nine-node lattice for every bipyramid in Section~\ref{sec:bipyramid-family}.}
+In the normalized coordinates of that section choose
+\[
+ G=\{A,B,C,D,E,J,K,N,R\}.
+\]
+The additional nodes are $J=(1,b,b)$, $K=(1,b,0)$, $N=(2-b,1,b)$
+and $R=(2-b,b,b)$, where $b=1/r$. Since $1<2-b<r$ and $0<b<1$,
+the only incomparable pairs and their meet and join are
+\[
+ (C,J)\mapsto(K,E),\qquad (C,R)\mapsto(K,N),\qquad
+ (E,R)\mapsto(J,N).
+\]
+Thus $G$ is a sublattice. For every assignment of positive weights on
+the five observed sites, the outer optimal score on this same $G$ equals
+the unrestricted optimum, and every optimizing ordinary tent is a feasible fit.
+
+In fact, take any feasible nodal heights and form their tight concave
+tent $T_y$. Apply the chamber argument of Section~\ref{sec:bipyramid-family}
+to its sample heights. In the chamber $T<0$, the normalized data imply
+$T_y(J)\ge0$ by concavity, and the comparison for $(C,J)$ yields
+$T_y(K)\ge T_y(J)$. In the chamber $T>0$, concavity gives nonnegative
+normalized heights at $J,N,R$ and the comparison for $(E,R)$ yields
+$T_y(J)+T_y(N)\ge1$. All evaluations here refer to the affine-normalized
+tent in the respective chamber, since affine recentering preserves the
+constraints. These are precisely the bounds used in that section to
+interpolate a feasible replacement below the tent with the same sample
+heights. When $T=0$, ordinary affine interpolation does this directly.
+Hence every outer score is at most a feasible score. Opposite domination
+holds by restriction, and a minimizing-integral replacement for an
+optimizing tent must coincide with that tent everywhere by continuity.
+Existence follows also by restricting the already constructed unrestricted
+optimum, whose cell vertices belong to $G$. Formula~\eqref{eq:finite-dual-cert}
+therefore applies to every fitted chamber on this lattice.
+
+\paragraph{A likelihood bound from a residual.}
+Choose any admissible coefficients $p,\gamma$ from the certificate,
+without requiring its equality, and set
+$r=w-\sum_\tau p_\tau s^\tau+\sum_{j\in J}\gamma_j A_j^{\mathsf T}$.
+If the grid includes the initialization in Section~\ref{sec:approximation},
+the bound $B$ of that section applies to an outer optimizer $y^*$.
+Then
+\[
+ 0\le L^*-\mathcal L_\mu(h)
+ \le \tfrac12\|r\|_1\bigl(B+\operatorname{osc}_P h\bigr).
+\]
+Indeed the subgradient inequality bounds the outer score improvement by
+$r\cdot(y^*-a)$, since active rows have $A_j(y^*-a)\ge0$. All rows annihilate
+constants, and $w$ and the $s^\tau$ have mass one, so $\sum_v r_v=0$. Subtract
+the midpoint of the range of $y^*-a$ to get the displayed bound.
+A numerical evaluation needs enclosures for the simplex integrals and
+the resulting residual.
+
+\paragraph{Obstruction at unobserved knots.}
+Let $V$ be the vertex set of $\mathcal D$, and $U$ the space of continuous
+functions affine on every $D$. For any finite unrestricted optimum $h$,
+\begin{equation}
+ \sum_i\mu_i u(x_i)=\int_P q u\qquad(u\in U).
+ \label{eq:fixed-cell-balance}
+\end{equation}
+Indeed, for each fixed $u$ both signs of $h+tu$ retain the original strict
+concavity bends for sufficiently small $|t|$. On each side of an interior
+facet two affine forms agree along that facet, and their signed normal
+slope jump is a continuous function of $t$ that is strictly positive at
+zero when oriented for concavity. The finite facet tests for concavity
+therefore all persist. The subdivision and its bimonotone facets persist
+as well, so these perturbations are feasible. Differentiation of their
+scores gives \eqref{eq:fixed-cell-balance}.
+
+Suppose $v\in V$ is a pyramid apex in every incident cell, meaning the
+other vertices of each such cell lie on a single facet opposite $v$.
+There is then a function $u_v\in U$ equal to one at $v$ and zero at every
+other vertex, obtained by affine interpolation on the incident cells and
+zero elsewhere. Its restrictions agree on shared faces because their
+values agree at all face vertices. It is nonnegative, and positive on the
+interior of each incident cell. Equation~\eqref{eq:fixed-cell-balance}
+forces some sample point to have $u_v(x_i)>0$. If the observations are all
+subdivision vertices, such an apex must itself be observed. For samples
+elsewhere, mass on an incident face or in a cell interior can contribute.
+
+More quantitatively, suppose all observations are subdivision vertices.
+Set $R=|V|-\dim U$ and write $m_D$ for the number of vertices of $D$. Then
+\[
+ |V\setminus X|\ \le\ dR\ \le\ d\sum_{D\in\mathcal D}(m_D-d-1).
+\]
+To prove this, triangulate the subdivision using its vertices and let
+$s_v$ be the $q$-integral of the nodal hat at $v$ in this triangulation.
+Every $s_v$ is positive. Identify $U$ with its vertex values. By
+\eqref{eq:fixed-cell-balance}, $s-w$ annihilates $U$, with $w$ now
+indexed by $V$. Locally the admissible vertex values on a cell are exactly
+the restrictions of affine functions, hence satisfy all affine dependence
+relations on its vertices. These local conditions jointly define $U$
+because the local affine functions agree on common faces. Thus $U^\perp$
+is spanned by the local dependence vectors, padded by zeros outside their
+cell. Each local space has dimension $m_D-d-1$ and is spanned by its
+minimal-support dependences (eliminate one coefficient at a time).
+Choose $R$ such minimal dependences as a basis and orient them so that
+$s-w$ is a nonnegative combination. Each dependence has support of size
+at most $d+2$. Both its positive and negative parts have at least two
+entries, since no vertex of a polytope is a convex combination of its
+other vertices. Each oriented basis vector therefore has at most $d$
+positive entries. Every unobserved vertex has $(s-w)_v=s_v>0$ and must
+occur among those entries. This proves the bound.
+
+In particular, if all cells are simplices and all sample points are
+subdivision vertices, then every subdivision vertex is observed, and
+\eqref{eq:fixed-cell-balance} gives $s=w$. For any concave competitor
+$g$, barycentric interpolation gives
+$\sum_v w_v g(v)\le\int_P qg$, with equality at $g=h$.
+Jensen's inequality gives $\log\int_P e^g\ge\int_P q(g-\log q)$,
+so $h$ also attains the ordinary log-concave optimum. Thus a constrained
+optimum differing from the ordinary fit, for observations at vertices of
+$P$, must have a nonsimplicial cell if it has any finite representation.
